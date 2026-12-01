@@ -1608,7 +1608,7 @@ label ch2_scene_04:
 
             coder "Oke."
 
-            "Jane mulai memasukkan pembagian tugas yang sudah mereka sepakati pada Chapter 1."
+            "Jane mulai mencatat pembagian tugas yang sudah mereka sepakati saat pertemuan pertama."
 
             designer "Bagian lo: struktur website sama sistem tiket."
 

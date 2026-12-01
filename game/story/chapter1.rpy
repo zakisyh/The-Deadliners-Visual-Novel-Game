@@ -378,7 +378,8 @@ label ch1_scene_05:
     "Mereka melanjutkan makan sambil ngobrol tentang kelas dan rencana akhir pekan."
     "Tidak ada pertengkaran hari itu."
     "Tidak ada yang menuduh siapa pun."
-    "Mereka baru saja memilih konsep, membagi pekerjaan, dan menetapkan target pertama."
+    "Konsep website, pembagian tugas, dan rancangan awal akhirnya terbentuk."
+    "Belum ada website yang siap digunakan, tapi setidaknya mereka sudah punya gambaran tentang apa yang akan dibuat."
     "Semuanya terasa cukup terkendali."
     "Dan waktu yang tersisa masih terlihat panjang."
 

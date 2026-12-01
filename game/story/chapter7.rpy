@@ -141,7 +141,7 @@ label ch7_scene_01:
             coder "Penting. Tapi tombolnya harus jalan."
             designer "Oke. Gue setuju."
 
-    "Jane membandingkan daftar pekerjaan dengan hasil pengujian Chapter sebelumnya."
+    "Jane membandingkan daftar pekerjaan dengan hasil tes yang sudah mereka lakukan beberapa hari terakhir."
     if laporan_uji_ch6:
         designer "Laporan uji yang kemarin cukup ngebantu."
         coder "Iya. Ada langkah tes sama hasil sebenarnya."
@@ -431,7 +431,7 @@ label ch7_scene_03:
             designer "Udah."
             coder "Oke. Sambil nunggu, kita tetap kerjain bagian lain."
             designer "Iya. Tapi kali ini kita harus tindak lanjuti."
-            "Mereka mencatat bahwa permintaan terakhir sudah disampaikan, tanpa menambah penghitung bukti rahasia."
+            "Jane menyimpan pesan tersebut. Setidaknya, mereka sudah memberikan satu kesempatan lagi kepada Adrian."
             $ stress_level = min(100, stress_level + 2)
 
         "Siapkan galeri demo dengan placeholder yang diberi label jelas.":

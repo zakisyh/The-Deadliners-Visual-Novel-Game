@@ -1102,7 +1102,15 @@ label ch4_scene_04:
     "Dan bahan koleksi yang menjadi tanggung jawab Adrian masih belum tersedia."
     # MENU TAMBAHAN — pengelolaan waktu dan Stress (berpengaruh).
     "Masih ada sedikit waktu sebelum sesi berakhir."
+    
+    designer "Eh, warung depan masih buka, nggak?"
+    coder "Harusnya masih. Kenapa?"
+    designer "Gue pengin es krim."
+    coder "Tumben."
+    designer "Dari tadi ngeliatin laptop terus. Bosen juga."
+    coder "Iya, sih. Gue juga udah mulai capek."
     designer "Kita lanjut sedikit atau istirahat dulu?"
+
     menu:
         "Makan es krim dulu, yuk.":
             coder "Makan es krim dulu, yuk."

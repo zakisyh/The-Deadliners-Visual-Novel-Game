@@ -658,7 +658,7 @@ label ch5_scene_04:
             designer "Siap."
 
             if prioritas_teknis_lanjutan == "pembayaran":
-                coder "Demo pembayaran dari Chapter sebelumnya bisa kita lanjut."
+                coder "Demo pembayaran yang kemarin kita bikin bisa dilanjutin."
                 designer "Yang kemarin masih terpisah itu?"
                 coder "Iya. Kita rapihin hubungan tampilannya dengan ringkasan."
             else:

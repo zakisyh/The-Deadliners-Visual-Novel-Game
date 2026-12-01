@@ -29,7 +29,32 @@ define config.version = "1.0"
 ## Text that is placed on the game's about screen. Place the text between the
 ## triple-quotes, and leave a blank line between paragraphs.
 
+# TODO: Ganti kedua nama contoh di bagian DEVELOPED BY.
+# Hapus juga tulisan GANTI DENGAN NAMA DEVELOPER setelah nama diperbarui.
+
 define gui.about = _p("""
+{size=42}{b}THE DEADLINERS{/b}{/size}
+
+{i}90 days. One project. Different consequences.{/i}
+
+
+{size=32}{b}TENTANG GAME{/b}{/size}
+
+Awalnya cuma tugas kelompok biasa.
+
+Luuk dan Jane mendapat waktu tiga bulan untuk membuat website Museum Arunika bersama Adrian. Di tengah kelas, tugas kuliah, sesi bermain game, dan website yang belum juga selesai, mereka harus mencari cara supaya proyek itu selesai sebelum deadline.
+
+The Deadliners adalah visual novel tentang kehidupan mahasiswa, persahabatan, dan kerja kelompok. Beberapa pilihan mungkin terlihat sepele, tetapi bisa membawa cerita ke hasil yang berbeda.
+
+
+{size=32}{b}DEVELOPED BY{/b}{/size}
+
+{b}Zaki Syahrul Huda{/b}
+
+{b}Daffa Harahap{/b}
+
+
+{i}Terima kasih sudah meluangkan waktu untuk memainkan The Deadliners.{/i}
 """)
 
 

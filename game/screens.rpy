@@ -139,32 +139,18 @@ style window:
 
 style namebox:
     xpos 200
+    xanchor gui.name_xalign
+    xsize gui.namebox_width
     ypos -75
+    ysize gui.namebox_height
 
-    xanchor 0.0
-
-    xminimum 180
-    xsize None
-    ysize None
-
-    background Solid("#111820EE")
-
-    padding (28, 8, 28, 8)
-
+    background Frame("gui/namebox.png", gui.namebox_borders, tile=gui.namebox_tile, xalign=gui.name_xalign)
+    padding gui.namebox_borders.padding
 
 style say_label:
-
     properties gui.text_properties("name", accent=True)
-
-    size 40
-
-    color "#FFFFFF"
-    bold True
-
-    xalign 0.5
+    xalign gui.name_xalign
     yalign 0.5
-
-    outlines [(1, "#00000080", 0, 0)]
 
 style say_dialogue:
     properties gui.text_properties("dialogue")
@@ -366,29 +352,131 @@ style navigation_button_text:
 
 screen main_menu():
 
-    ## This ensures that any other menu screen is replaced.
     tag menu
 
-    add gui.main_menu_background
+    # Background artwork, without baked-in text or buttons.
+    add "gui/td_main_menu.png"
 
-    ## This empty frame darkens the main menu.
-    frame:
-        style "main_menu_frame"
+    # Title and tagline.
+    vbox:
+        xpos 130
+        ypos 112
+        spacing 0
+        at td_menu_enter(0.0)
 
-    ## The use statement includes another screen inside this one. The actual
-    ## contents of the main menu are in the navigation screen.
-    use navigation
+        add Solid("#9DBBD1") xsize 76 ysize 6
+        null height 24
 
-    if gui.show_name:
+        text "THE":
+            style "td_menu_title"
+            size 70
+            kerning 8
 
-        vbox:
-            style "main_menu_vbox"
+        text "DEADLINERS":
+            style "td_menu_title"
+            size 76
+            kerning 1
 
-            text "[config.name!t]":
-                style "main_menu_title"
+        null height 18
 
-            text "[config.version]":
-                style "main_menu_version"
+        text "90 DAYS. ONE PROJECT.\nDIFFERENT CONSEQUENCES.":
+            font gui.interface_text_font
+            size 22
+            color "#A8B4C1"
+            kerning 2
+            line_spacing 4
+
+    # Independent main-menu navigation. The in-game menu is unchanged.
+    vbox:
+        xpos 125
+        ypos 465
+        spacing 4
+        at td_menu_enter(0.12)
+
+        textbutton _("START") action Start():
+            style "td_menu_button"
+            default_focus True
+            at td_menu_hover
+
+        textbutton _("LOAD") action ShowMenu("load"):
+            style "td_menu_button"
+            at td_menu_hover
+
+        textbutton _("PREFERENCES") action ShowMenu("preferences"):
+            style "td_menu_button"
+            at td_menu_hover
+
+        textbutton _("ABOUT") action ShowMenu("about"):
+            style "td_menu_button"
+            at td_menu_hover
+
+        if renpy.variant("pc") or (renpy.variant("web") and not renpy.variant("mobile")):
+            textbutton _("HELP") action ShowMenu("help"):
+                style "td_menu_button"
+                at td_menu_hover
+
+        if renpy.variant("pc"):
+            textbutton _("QUIT") action Quit(confirm=True):
+                style "td_menu_button"
+                at td_menu_hover
+
+    # Automatically follows config.version in options.rpy.
+    text ("VERSION " + config.version):
+        xpos 130
+        ypos 1014
+        font gui.interface_text_font
+        size 19
+        kerning 3
+        color "#818B98"
+        at td_menu_enter(0.24)
+
+
+transform td_menu_enter(delay=0.0):
+    alpha 0.0
+    yoffset 10
+    pause delay
+    ease 0.40 alpha 1.0 yoffset 0
+
+
+transform td_menu_hover:
+    on idle:
+        ease 0.14 xoffset 0
+    on hover:
+        ease 0.14 xoffset 8
+    on insensitive:
+        xoffset 0
+
+
+style td_menu_title is gui_text:
+    font gui.interface_text_font
+    color "#F1F3F5"
+    bold True
+    line_spacing 0
+
+
+style td_menu_button is button:
+    xsize 470
+    ysize 62
+    padding (24, 0, 12, 0)
+    background None
+    idle_background None
+    hover_background "gui/td_menu_hover.png"
+    selected_background None
+    selected_hover_background "gui/td_menu_hover.png"
+    insensitive_background None
+
+
+style td_menu_button_text is button_text:
+    font gui.interface_text_font
+    size 29
+    kerning 3
+    xalign 0.0
+    yalign 0.5
+    color "#A3ADB9"
+    hover_color "#FFFFFF"
+    selected_color "#FFFFFF"
+    insensitive_color "#616B77"
+    outlines []
 
 
 style main_menu_frame is empty

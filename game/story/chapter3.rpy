@@ -36,6 +36,8 @@ label chapter_3:
 
     scene black with fade
 
+    play music "audio/BGM/insomniac.mp3" loop volume 0.5
+
     centered "{size=50}CHAPTER 03{/size}\n{size=42}JUST A FEW MORE THINGS{/size}\n{size=34}68 DAYS LEFT{/size}"
 
     jump ch3_scene_01

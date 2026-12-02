@@ -36,6 +36,8 @@ label chapter_3:
 
     scene black with fade
 
+    play music "audio/BGM/insomniac.mp3" loop volume 0.5
+
     centered "{size=50}CHAPTER 03{/size}\n{size=42}JUST A FEW MORE THINGS{/size}\n{size=34}68 DAYS LEFT{/size}"
 
     jump ch3_scene_01
@@ -54,7 +56,7 @@ label ch3_scene_01:
 
     $ days_left = 68
 
-    scene black with dissolve
+    scene expression "images/bg/td_fotokopi_siang.webp" with dissolve
 
     $ hud_visible = True
 
@@ -486,7 +488,7 @@ label ch3_scene_02:
 
     $ days_left = 66
 
-    scene black with dissolve
+    scene expression "images/bg/td_kontrakan_siang.webp" with dissolve
 
     $ hud_visible = True
 
@@ -986,7 +988,7 @@ label ch3_scene_03:
 
     $ days_left = 64
 
-    scene black with dissolve
+    scene expression "images/bg/td_koridor_kampus.webp" with dissolve
 
     $ hud_visible = True
 
@@ -1452,7 +1454,7 @@ label ch3_scene_04:
 
     $ days_left = 62
 
-    scene black with dissolve
+    scene expression "images/bg/td_kontrakan_siang.webp" with dissolve
 
     $ hud_visible = True
 
@@ -1911,7 +1913,7 @@ label ch3_scene_05:
 
     $ days_left = 60
 
-    scene black with dissolve
+    scene expression "images/bg/td_kontrakan_malam.webp" with dissolve
 
     $ hud_visible = True
 

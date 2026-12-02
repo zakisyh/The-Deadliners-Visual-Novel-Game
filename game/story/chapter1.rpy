@@ -19,7 +19,7 @@ label chapter_1:
 # =====================================================================
 
 label ch1_scene_01:
-    scene black with dissolve
+    scene expression "images/bg/td_perpustakaan_siang.jpg" with dissolve
 
     $ hud_visible = True
 

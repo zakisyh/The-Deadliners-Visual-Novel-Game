@@ -53,7 +53,7 @@ label ch2_scene_01:
 
     $ days_left = 81
 
-    scene expression "images/bg/td_perpustakaan_siang.webp" with dissolve
+    scene expression "images/bg/td_perpustakaan_siang.jpg" with dissolve
 
     $ hud_visible = True
 

@@ -1,30 +1,67 @@
-# Directories that Ren'Py changes files in.
-/game/saves
-/game/cache
+# ============================================================
+# REN'PY COMPILED FILES
+# ============================================================
+*.rpyc
+*.rpymc
+*.rpyb
+*.pyc
 
-# Compiled script files. These are important for saving, and so should
-# be preserved by developer and build systems after the game has been released.
-/game/**/*.rpyc
-/game/**/*.rpymc
+__pycache__/
 
-# Files Ren'Py can generate.
-/game/**/*.bak
-/game/**/*.new
-/game/**/*.old
 
-# Error, log, and output files.
-/errors.txt
-/files.txt
-/image_cache.txt
+# ============================================================
+# REN'PY CACHE AND LOCAL SAVES
+# ============================================================
+/game/cache/
+/game/saves/
+
+*.save
+
+
+# ============================================================
+# REN'PY LOGS AND ERROR REPORTS
+# ============================================================
 /log.txt
-/save_dump.txt
+/errors.txt
 /traceback.txt
+/lint.txt
+/renpy.log
 
-# Launcher-generated files.
-/dialogue.tab
-/dialogue.txt
-/strings.json
 
-# Build output
+# ============================================================
+# VS CODE LOCAL CONFIGURATION
+# ============================================================
+/.vscode/settings.json
+/game/.vscode/settings.json
+
+
+# ============================================================
+# OLD GUI TEMPLATE
+# ============================================================
+/Elegant GUI kit/
+/Elegant GUI kit.zip
+
+
+# ============================================================
+# TEMPORARY AND BACKUP FILES
+# ============================================================
+*.tmp
+*.bak
+*.swp
+*.old
+
+
+# ============================================================
+# OPERATING SYSTEM FILES
+# ============================================================
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+
+# ============================================================
+# LOCAL BUILD OUTPUT
+# ============================================================
 /dist/
-/*-dists/
+/build/
+/distributions/

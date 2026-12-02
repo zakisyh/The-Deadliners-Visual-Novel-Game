@@ -42,7 +42,7 @@ label chapter_4:
 # ============================================================
 label ch4_scene_01:
     $ days_left = 56
-    scene black with dissolve
+    scene expression "images/bg/td_perpustakaan_siang.webp" with dissolve
     $ hud_visible = True
     show coder at posisi_kiri_2
     show designer at posisi_kanan_2
@@ -305,7 +305,7 @@ label ch4_scene_01:
 # ============================================================
 label ch4_scene_02:
     $ days_left = 53
-    scene black with dissolve
+    scene expression "images/bg/td_kontrakan_siang.webp" with dissolve
     $ hud_visible = True
     show coder at posisi_kiri_2
     show designer at posisi_kanan_2
@@ -561,7 +561,7 @@ label ch4_scene_02:
 # ============================================================
 label ch4_scene_03:
     $ days_left = 50
-    scene black with dissolve
+    scene expression "images/bg/td_koridor_kampus.webp" with dissolve
     $ hud_visible = True
     show coder at posisi_kiri_2
     show designer at posisi_kanan_2
@@ -826,7 +826,7 @@ label ch4_scene_03:
 # ============================================================
 label ch4_scene_04:
     $ days_left = 47
-    scene black with dissolve
+    scene expression "images/bg/td_kontrakan_siang.webp" with dissolve
     $ hud_visible = True
     show coder at posisi_kiri_2
     show designer at posisi_kanan_2
@@ -1150,7 +1150,7 @@ label ch4_scene_04:
 # ============================================================
 label ch4_scene_05:
     $ days_left = 45
-    scene black with dissolve
+    scene expression "images/bg/td_area_kampus_sore.webp" with dissolve
     $ hud_visible = True
     show coder at posisi_kiri_2
     show designer at posisi_kanan_2

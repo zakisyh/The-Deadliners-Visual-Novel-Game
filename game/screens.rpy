@@ -357,9 +357,8 @@ style navigation_button_text:
 screen main_menu():
 
     tag menu
-
-    # Background artwork, without baked-in text or buttons.
-    add "gui/td_main_menu.png"
+    
+    use td_menu_ambient
 
     # Title and tagline.
     vbox:

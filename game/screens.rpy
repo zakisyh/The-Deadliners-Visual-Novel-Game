@@ -520,39 +520,66 @@ style main_menu_version:
 ## This screen is intended to be used with one or more children, which are
 ## transcluded (placed) inside it.
 
+
+# ============================================================
+# GAME MENU - LATE NIGHT REDESIGN
+# ============================================================
+
 screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
 
     style_prefix "game_menu"
 
-    if main_menu:
-        add gui.main_menu_background
-    else:
-        add gui.game_menu_background
+    # --------------------------------------------------------
+    # ANIMATED BACKGROUND
+    # Menggunakan animasi yang sama dengan Main Menu.
+    # --------------------------------------------------------
+    use td_menu_ambient
 
+
+    # --------------------------------------------------------
+    # DARK OVERLAY
+    # Menjaga keterbacaan tulisan dan pengaturan.
+    # --------------------------------------------------------
+    add Solid("#080D16A6"):
+        xysize (1920, 1080)
+
+
+    # --------------------------------------------------------
+    # GAME MENU CONTENT
+    # --------------------------------------------------------
     frame:
+
         style "game_menu_outer_frame"
 
         hbox:
 
-            ## Reserve space for the navigation section.
+            # Navigation area.
             frame:
                 style "game_menu_navigation_frame"
 
+            # Main content area.
             frame:
+
                 style "game_menu_content_frame"
 
                 if scroll == "viewport":
 
                     viewport:
+
                         yinitial yinitial
+
                         scrollbars "vertical"
+
                         mousewheel True
+
                         draggable True
+
                         pagekeys True
 
                         side_yfill True
 
                         vbox:
+
                             spacing spacing
 
                             transclude
@@ -560,12 +587,17 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
                 elif scroll == "vpgrid":
 
                     vpgrid:
+
                         cols 1
+
                         yinitial yinitial
 
                         scrollbars "vertical"
+
                         mousewheel True
+
                         draggable True
+
                         pagekeys True
 
                         side_yfill True
@@ -578,16 +610,31 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
 
                     transclude
 
+
+    # --------------------------------------------------------
+    # NAVIGATION
+    # --------------------------------------------------------
     use navigation
 
+
+    # --------------------------------------------------------
+    # RETURN BUTTON
+    # --------------------------------------------------------
     textbutton _("Return"):
+
         style "return_button"
 
         action Return()
 
+
+    # --------------------------------------------------------
+    # PAGE TITLE
+    # --------------------------------------------------------
     label title
 
+
     if main_menu:
+
         key "game_menu" action ShowMenu("main_menu")
 
 
@@ -605,10 +652,11 @@ style return_button is navigation_button
 style return_button_text is navigation_button_text
 
 style game_menu_outer_frame:
+
     bottom_padding 45
     top_padding 180
 
-    background "gui/overlay/game_menu.png"
+    background None
 
 style game_menu_navigation_frame:
     xsize 420

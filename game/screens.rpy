@@ -139,18 +139,32 @@ style window:
 
 style namebox:
     xpos 200
-    xanchor gui.name_xalign
-    xsize gui.namebox_width
     ypos -75
-    ysize gui.namebox_height
 
-    background Frame("gui/namebox.png", gui.namebox_borders, tile=gui.namebox_tile, xalign=gui.name_xalign)
-    padding gui.namebox_borders.padding
+    xanchor 0.0
+
+    xminimum 180
+    xsize None
+    ysize None
+
+    background Solid("#111820EE")
+
+    padding (28, 8, 28, 8)
+
 
 style say_label:
+
     properties gui.text_properties("name", accent=True)
-    xalign gui.name_xalign
+
+    size 40
+
+    color "#FFFFFF"
+    bold True
+
+    xalign 0.5
     yalign 0.5
+
+    outlines [(1, "#00000080", 0, 0)]
 
 style say_dialogue:
     properties gui.text_properties("dialogue")

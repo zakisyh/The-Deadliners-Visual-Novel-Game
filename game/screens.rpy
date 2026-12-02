@@ -144,8 +144,12 @@ style namebox:
     ypos -75
     ysize gui.namebox_height
 
-    background Frame("gui/namebox.png", gui.namebox_borders, tile=gui.namebox_tile, xalign=gui.name_xalign)
-    padding gui.namebox_borders.padding
+    # Background kotak nama karakter
+    background Solid("#17212DEE")
+
+    # Jarak tulisan dari tepi kotak
+    xpadding 18
+    ypadding 8
 
 style say_label:
     properties gui.text_properties("name", accent=True)

@@ -56,7 +56,7 @@ label ch3_scene_01:
 
     $ days_left = 68
 
-    scene expression "images/bg/td_fotokopi_siang.webp" with dissolve
+    scene expression "images/bg/td_fotokopi_siang.jpg" with dissolve
 
     $ hud_visible = True
 
@@ -488,7 +488,7 @@ label ch3_scene_02:
 
     $ days_left = 66
 
-    scene expression "images/bg/td_kontrakan_siang.webp" with dissolve
+    scene expression "images/bg/td_kontrakan_siang.jpg" with dissolve
 
     $ hud_visible = True
 
@@ -1454,7 +1454,7 @@ label ch3_scene_04:
 
     $ days_left = 62
 
-    scene expression "images/bg/td_kontrakan_siang.webp" with dissolve
+    scene expression "images/bg/td_kontrakan_siang.jpg" with dissolve
 
     $ hud_visible = True
 

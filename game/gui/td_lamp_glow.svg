@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1920"
+     height="1080"
+     viewBox="0 0 960 540">
+
+    <defs>
+
+        <radialGradient id="lampDim">
+
+            <stop offset="0%"
+                  stop-color="#21160F"
+                  stop-opacity="0.55"/>
+
+            <stop offset="45%"
+                  stop-color="#21160F"
+                  stop-opacity="0.32"/>
+
+            <stop offset="100%"
+                  stop-color="#21160F"
+                  stop-opacity="0"/>
+
+        </radialGradient>
+
+        <radialGradient id="deskDim">
+
+            <stop offset="0%"
+                  stop-color="#21160F"
+                  stop-opacity="0.38"/>
+
+            <stop offset="50%"
+                  stop-color="#21160F"
+                  stop-opacity="0.18"/>
+
+            <stop offset="100%"
+                  stop-color="#21160F"
+                  stop-opacity="0"/>
+
+        </radialGradient>
+
+    </defs>
+
+    <!-- Main desk lamp -->
+
+    <ellipse cx="828"
+             cy="207"
+             rx="75"
+             ry="40"
+             fill="url(#lampDim)"/>
+
+    <!-- Light surrounding the coffee mug -->
+
+    <ellipse cx="820"
+             cy="280"
+             rx="105"
+             ry="100"
+             fill="url(#deskDim)"/>
+
+    <!-- Light reflection on the desk -->
+
+    <ellipse cx="803"
+             cy="419"
+             rx="145"
+             ry="65"
+             fill="url(#deskDim)"/>
+
+</svg>

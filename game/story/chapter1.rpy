@@ -26,7 +26,7 @@ label ch1_scene_01:
     "Dua hari setelah pembentukan kelompok."
     "Sesuai janji di grup, mereka akan bertemu untuk membahas konsep proyek."
     "Tempatnya di area duduk dekat perpustakaan kampus."
-    "Ketika The Coder sampai, The Designer sudah lebih dulu berada di sana."
+    "Ketika Luuk sampai, Jane sudah lebih dulu berada di sana."
 
     show designer at posisi_kanan_2
     show coder at enter_left
@@ -95,7 +95,7 @@ label ch1_scene_01:
 # =====================================================================
 
 label ch1_scene_02:
-    "The Designer membuka catatan di HP-nya."
+    "Jane membuka catatan di HP-nya."
 
     designer "Jadi, minggu depan dosen minta gambaran konsep web, kan?"
     coder "Iya. Belum harus jadi, yang penting arahnya jelas."
@@ -191,7 +191,7 @@ label ch1_scene_03:
     designer "Iya, biar nggak beda pas dibikin."
     coder "Terus buat konten museumnya gimana?"
 
-    "The Coder dan The Designer menoleh ke anggota ketiga mereka."
+    "Luuk dan Jane menoleh ke anggota ketiga mereka."
 
     anomaly "Hmm..."
     anomaly "Gue ikut pembagiannya aja sih."
@@ -227,7 +227,7 @@ label ch1_scene_03:
     coder "Kalau susah cari referensi, bilang di grup aja."
     anomaly "Iya, siap."
 
-    "The Designer merapikan catatannya lalu mengirim ringkasan pembagian tugas ke grup yang sudah mereka buat saat prolog."
+    "Jane merapikan catatannya lalu mengirim ringkasan pembagian tugas ke grup yang sudah mereka buat saat prolog."
 
     designer "Udah gue kirim di grup, ya. Coba cek."
     coder "Masuk."
@@ -247,7 +247,7 @@ label ch1_scene_03:
 
 label ch1_scene_04:
     "Rapat sudah hampir selesai."
-    "The Designer memeriksa catatannya satu kali lagi sebelum menutup HP."
+    "Jane memeriksa catatannya satu kali lagi sebelum menutup HP."
 
     designer "Bentar. Minggu depan berarti kita cek hasil awal, ya."
     coder "Iya."
@@ -264,7 +264,7 @@ label ch1_scene_04:
     anomaly "Oke."
 
     "Dia mematikan layar HP dan kembali memperhatikan pembicaraan."
-    "The Coder sempat melihatnya sekilas, lalu kembali ke catatannya sendiri."
+    "Luuk sempat melihatnya sekilas, lalu kembali ke catatannya sendiri."
 
     coder "Kalau gitu buat sekarang udah cukup, ya?"
     designer "Kayaknya udah. Nanti kalau ada yang kepikiran, tinggal bahas di grup."
@@ -285,7 +285,7 @@ label ch1_scene_04:
 
     $ website_progress = min(100, website_progress + td_progress(10))           
 
-    "Tinggal The Coder dan The Designer di tempat duduk itu."
+    "Tinggal Luuk dan Jane di tempat duduk itu."
 
     designer "Yaudah, kita juga beres-beres."
     coder "Eh, lo langsung pulang?"

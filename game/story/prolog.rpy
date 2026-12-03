@@ -50,9 +50,9 @@ label prolog:
     hide designer                                                           
  
     
-    "The Designer menggelengkan kepalanya."
+    "Jane menggelengkan kepalanya."
     "Mereka sudah cukup lama bersahabat. Walaupun memiliki kepribadian dan kebiasaan yang berbeda, keduanya sering mengerjakan tugas bersama."
-    "The Coder lebih nyaman menghabiskan waktunya dengan pemrograman, sedangkan The Designer lebih tertarik dengan desain dan tampilan antarmuka."
+    "Luuk lebih nyaman menghabiskan waktunya dengan pemrograman, sedangkan Jane lebih tertarik dengan desain dan tampilan antarmuka."
     "Satu hal yang mereka miliki bersama adalah kebiasaan meremehkan waktu yang masih tersisa."
     
     # [SFX: Ketukan meja.]
@@ -106,7 +106,7 @@ label prolog:
     hide designer
 
     "Kalimat yang terdengar begitu sederhana."
-    "Dan, tanpa disadari The Coder, mungkin menjadi awal dari salah satu keputusan paling merepotkan dalam semester tersebut."
+    "Dan, tanpa disadari Luuk, mungkin menjadi awal dari salah satu keputusan paling merepotkan dalam semester tersebut."
 
     
     ## SCENE 02 — LOOKING FOR A THIRD MEMBER
@@ -155,7 +155,7 @@ label prolog:
     hide designer
 
     "Dengan pilihan yang semakin terbatas, keduanya memutuskan untuk menghampiri dosen."
-    "Namun, tepat ketika The Coder hendak berdiri dari kursinya..."
+    "Namun, tepat ketika Luuk hendak berdiri dari kursinya..."
     
     show anomaly at enter_center_right
     pause 0.6
@@ -213,8 +213,8 @@ label prolog:
 
     show coder at posisi_kiri_2
     show designer at posisi_kanan_2
-    "The Coder menoleh ke arah The Designer."
-    "The Designer membalas tatapannya."
+    "Luuk menoleh ke arah ."
+    "Jane membalas tatapannya."
     "Tak satu pun dari mereka mengatakan apa-apa."
     
     coder "(Ya... setidaknya kita udah dapet anggota ketiga.)"
@@ -235,7 +235,7 @@ label prolog:
     ## SCENE 03 — THE NEW MEMBER
     ## Location: Ruang Kelas — Setelah Perkuliahan
     "Mahasiswa mulai meninggalkan kelas satu per satu."
-    "The Coder dan The Designer menghampiri anggota kelompok baru mereka yang sedang memasukkan barang ke dalam tas."
+    "Luuk dan Jane menghampiri anggota kelompok baru mereka yang sedang memasukkan barang ke dalam tas."
 
     show anomaly at char_center                                       
     show anomaly at kiri_3
@@ -309,18 +309,17 @@ label prolog:
     show anomaly at exit_left
     pause 0.6
 
-    "The Coder dan The Designer berjalan bersama meninggalkan kelas."
+    "Luuk dan Jane berjalan bersama meninggalkan kelas."
     "Sementara anggota ketiga mereka pergi ke arah lain."
     "Untuk saat ini, dia hanyalah seorang anggota kelompok baru."
-    "Namun, kelak A dan B akan mengenalnya dengan sebuah julukan yang cukup unik."
-    "THE ANOMALY"
-    "A nickname that hasn't been earned. Yet."                           
+    "Namun, kelak Luuk dan Jane akan mengenalnya dengan sebuah julukan yang cukup unik."
+    "THE ANOMALY"                     
     
     ## SCENE 04 — LUNCH BREAK
     ## Location: Warung Makan Dekat Kampus
     scene kantin
 
-    "Selesai kelas, The Coder dan The Designer memutuskan untuk makan di sebuah warung dekat kampus."
+    "Selesai kelas, Luuk dan Jane memutuskan untuk makan di sebuah warung dekat kampus."
     "Tempat tersebut sudah cukup sering mereka kunjungi."
     "Bukan karena makanannya luar biasa."
     "Hanya saja, harganya cukup bersahabat dengan kondisi dompet mahasiswa."
@@ -383,8 +382,8 @@ label prolog:
     coder "..."
     coder "Itu beda kasus."
 
-    "The Designer tertawa kecil."
-    "The Coder hanya menghela napas sebelum kembali menyantap makanannya."
+    "Jane tertawa kecil."
+    "Luuk hanya menghela napas sebelum kembali menyantap makanannya."
 
     designer "Eh, tapi serius."
 
@@ -453,7 +452,7 @@ label scene_05:
 
     designer "Ya ampun, itu lagi."
 
-    "The Coder tertawa."
+    "Luuk tertawa."
     "Mereka menghabiskan waktu beberapa saat sebelum akhirnya meninggalkan warung."
     
     show coder at posisi_kiri_2

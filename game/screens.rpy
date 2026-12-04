@@ -404,7 +404,7 @@ screen main_menu():
             style "td_menu_button"
             at td_menu_hover
 
-        textbutton _("PREFERENCES") action ShowMenu("preferences"):
+        textbutton _("SETTINGS") action ShowMenu("preferences"):
             style "td_menu_button"
             at td_menu_hover
 
@@ -413,7 +413,7 @@ screen main_menu():
             at td_menu_hover
 
         if renpy.variant("pc") or (renpy.variant("web") and not renpy.variant("mobile")):
-            textbutton _("HELP") action ShowMenu("help"):
+            textbutton _("KEYBINDS") action ShowMenu("help"):
                 style "td_menu_button"
                 at td_menu_hover
 
@@ -680,9 +680,13 @@ style game_menu_label:
     ysize 180
 
 style game_menu_label_text:
-    size 75
-    color gui.accent_color
+    font gui.interface_text_font
+    size 64
+    color "#F1F3F5"
+    bold True
+    kerning 4
     yalign 0.5
+    outlines []
 
 style return_button:
     xpos gui.navigation_xpos
@@ -886,7 +890,7 @@ screen preferences():
 
     tag menu
 
-    use game_menu(_("Preferences"), scroll="viewport"):
+    use game_menu(_("SETTINGS"), scroll="viewport"):
 
         vbox:
 
@@ -1118,7 +1122,7 @@ screen help():
 
     default device = "keyboard"
 
-    use game_menu(_("Help"), scroll="viewport"):
+    use game_menu(_("KEYBINDS"), scroll="viewport"):
 
         style_prefix "help"
 

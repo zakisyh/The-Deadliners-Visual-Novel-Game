@@ -4,7 +4,6 @@
 
 init offset = -1
 
-
 ################################################################################
 ## Styles
 ################################################################################
@@ -919,42 +918,24 @@ screen preferences():
                 box_wrap True
 
                 vbox:
-
-                    label _("Text Speed")
-
-                    bar value Preference("text speed")
-
-                    label _("Auto-Forward Time")
-
-                    bar value Preference("auto-forward time")
+                    use td_preference_slider(_("Text Speed"), "text speed")
+                    use td_preference_slider(_("Auto-Forward Time"), "auto-forward time")
 
                 vbox:
-
                     if config.has_music:
-                        label _("Music Volume")
-
-                        hbox:
-                            bar value Preference("music volume")
+                        use td_preference_slider(_("Music Volume"), "music volume", "music")
 
                     if config.has_sound:
+                        use td_preference_slider(_("Sound Volume"), "sound volume", "sfx")
 
-                        label _("Sound Volume")
-
-                        hbox:
-                            bar value Preference("sound volume")
-
-                            if config.sample_sound:
-                                textbutton _("Test") action Play("sound", config.sample_sound)
-
+                        if config.sample_sound:
+                            textbutton _("Test") action Play("sound", config.sample_sound)
 
                     if config.has_voice:
-                        label _("Voice Volume")
+                        use td_preference_slider(_("Voice Volume"), "voice volume", "voice")
 
-                        hbox:
-                            bar value Preference("voice volume")
-
-                            if config.sample_voice:
-                                textbutton _("Test") action Play("voice", config.sample_voice)
+                        if config.sample_voice:
+                            textbutton _("Test") action Play("voice", config.sample_voice)
 
                     if config.has_music or config.has_sound or config.has_voice:
                         null height gui.pref_spacing

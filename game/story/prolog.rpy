@@ -7,13 +7,9 @@ label prolog:
     ## SCENE 01 — JUST ANOTHER DAY
     ## Location: Ruang Kelas — Siang Hari
 
-    "Kehidupan mahasiswa."
-    "Tugas, presentasi, revisi, dan deadline."
-    "Empat hal yang rasanya tidak pernah benar-benar hilang dari kehidupan perkuliahan."
-    "Bagi sebagian orang, kuliah adalah kesempatan untuk mengejar impian."
-    "Bagi sebagian lainnya, kuliah hanyalah perjuangan untuk bertahan sampai akhir semester."
-    "Dan bagi seorang mahasiswa yang lebih sering berhadapan dengan barisan kode daripada manusia..."
-    "Hari ini seharusnya menjadi hari yang biasa."
+    "Kelas siang selalu punya masalah yang sama"
+    "Entah materinya yang terlalu panjang, atau Luuk yang kurang tidur"
+    "Hari ini, sepertinya dua-duanya"  
 
     show coder at enter_center_left
     pause 0.6
@@ -33,18 +29,19 @@ label prolog:
 
     designer "Lo dengerin nggak dari tadi?"
 
-    menu:                                                                       
+    menu:
         "Dengerin kok. Sedikit.":
-            coder "Gw denger beberapa"
-            designer "oke.."
-            coder "Berarti gw masi fokus diawal"
-            designer "Yaampun"
+            coder "Dengerin kok, tadi."
+            designer "Emang tadi bahas apa?"
+            coder "..."
+            coder "Oke, mungkin nggak semuanya."
+            designer "Ya ampun, Luuk."
 
-        "Jujur aja, gw nggak dengerin":
-            coder "Nggak, gw ngantuk banget."
-            designer "Setidaknya lo ga ketiduran"
-            coder "I will try my best"
-            designer "I hope so"
+        "Jujur aja, gue nggak dengerin.":
+            coder "Nggak. Ngantuk banget gue."
+            designer "Yang penting jangan sampai ketiduran."
+            coder "I'll try my best."
+            designer "Good luck, then."
 
     hide coder
     hide designer                                                           
@@ -213,14 +210,14 @@ label prolog:
 
     show coder at posisi_kiri_2
     show designer at posisi_kanan_2
-    "Luuk menoleh ke arah ."
-    "Jane membalas tatapannya."
+    "Luuk menoleh ke arah Jane"
+    "Jane membalas tatapannya"
     "Tak satu pun dari mereka mengatakan apa-apa."
     
     coder "(Ya... setidaknya kita udah dapet anggota ketiga.)"
     coder "(Meskipun agak mendadak.)"
 
-    designer "(Well... dapet juga akhirnya.)"
+    designer "Well... dapet juga akhirnya"
 
     coder "Iya."
 
@@ -250,11 +247,17 @@ label prolog:
 
     coder "Kita satu kelompok tadi, kan?"
 
-    coder "Gue yang bakal ngerjain bagian programming. Ini temen gue, dia biasanya yang ngurus bagian desain."
+    anomaly "Oh, iya."
+
+    coder "Kenalin, gue Luuk. Ini Jane."
 
     designer "Hai."
 
-    anomaly "Oh, hai."
+    anomaly "Adrian."
+
+    coder "Oke, salam kenal, bro."
+
+    coder "Gue yang bakal ngerjain bagian programming. Ini temen gue, dia biasanya yang ngurus bagian desain."
 
     designer "Nanti kita perlu diskusi buat nentuin konsep website sama pembagian tugasnya."
 
@@ -311,9 +314,8 @@ label prolog:
 
     "Luuk dan Jane berjalan bersama meninggalkan kelas."
     "Sementara anggota ketiga mereka pergi ke arah lain."
-    "Untuk saat ini, dia hanyalah seorang anggota kelompok baru."
-    "Namun, kelak Luuk dan Jane akan mengenalnya dengan sebuah julukan yang cukup unik."
-    "THE ANOMALY"                     
+    "Untuk saat ini, mereka bertiga belum benar-benar saling mengenal"
+    "Tapi selama tiga bulan ke depan, mereka harus menemukan cara untuk bekerja sama"   
     
     ## SCENE 04 — LUNCH BREAK
     ## Location: Warung Makan Dekat Kampus
@@ -392,35 +394,32 @@ label prolog:
     designer "Menurut lo, kita perlu langsung nentuin jobdesk sekarang, atau tunggu diskusi lusa?"
     
     menu:
-        "Mending kita tentuin dari sekarang.":
-            coder "Menurut gue mending kita tentuin dari sekarang."
-            coder "Biar pas ketemu lusa tinggal bahas detailnya."
+        "Bikin rancangan pembagian tugas dari sekarang.":
 
-            designer "Nah, tumben banget lo ngomong bener."
+            coder "Bikin gambaran kasarnya sekarang aja."
 
-            coder "Maksudnya biasanya gue salah?"
+            designer "Terus lusa kita bahas bareng Adrian?"
 
-            designer "N..."
+            coder "Iya. Biar dia juga bisa ngasih pendapat."
 
-            coder "..."
+            designer "Oke, nanti gue catat."
 
-            designer "Oke, nanti gue coba bikin list pembagian tugas..."
             hide coder
             hide designer
             jump scene_05
-        "Lusa aja, kan masih banyak waktu.":
 
-            coder "Lusa aja lah."
-            coder "Kan sekian semuanya kumpul. Biar enak dibahas bareng."
+        "Tunggu sampai semuanya kumpul.":
 
-            designer "Hmm... ya masuknya juga."
-            designer "Tapi jangan dulu..."
+            coder "Lusa aja. Biar kita bertiga bisa nentuin bareng."
 
-            coder "Iya, iya."
+            designer "Hmm, boleh juga."
 
-            designer "Janji?"
+            designer "Tapi jangan lupa siapin ide masing-masing."
 
-            coder "Iya, janji."
+            coder "Siap, Bu."
+
+            designer "Apaan sih."
+
             hide coder
             hide designer
             jump scene_05
@@ -459,11 +458,10 @@ label scene_05:
     show designer at posisi_kanan_2
     pause 0.6
 
-    "Tidak ada pertengkaran."
-    "Tidak ada deadline yang mengancam."                                   
-    "Tidak ada pesan grup yang harus dibalas dengan panik."
-    "Hanya dua mahasiswa yang baru saja mendapatkan sebuah proyek baru."
-    "Dan satu anggota kelompok yang belum mereka kenal dengan baik."
+    "Sebelum pulang, Jane sempat mengingatkan Luuk tentang pertemuan mereka lusa"
+    "Luuk mengangguk. Pikirannya sudah lebih dulu tertuju pada game yang ingin ia mainkan malam itu"
+    "Tiga bulan masih terasa lama"
+    "Setidaknya, itulah yang mereka pikirkan hari itu"
     "Seandainya mereka tahu apa yang akan terjadi selama tiga bulan berikutnya..."
     "Mungkin mereka akan membuat keputusan yang berbeda hari itu."
     "Atau mungkin..."

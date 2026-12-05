@@ -140,7 +140,7 @@ label ch8_scene_01:
     "Luuk menatap daftar error yang baru bertambah."
     "Di luar layar laptop, waktu terus berjalan."
 
-    $ stress_level = min(100, stress_level + 10)
+    $ td_set_stress_level(min(100, stress_level + 10))
 
     jump ch8_scene_02
 
@@ -247,7 +247,7 @@ label ch8_scene_02:
     coder "Anjir."
     "Keduanya akhirnya tertawa kecil."
 
-    $ stress_level = max(0, stress_level - 3)
+    $ td_set_stress_level(max(0, stress_level - 3))
 
     designer "Sekarang pilih kerjaan yang paling perlu kita selesaikan malam ini."
     coder "Ada dua cara. Kita rapihin satu jalur inti sampai bisa diuji berulang, atau coba sambung lebih banyak fitur yang masih terpisah."
@@ -277,8 +277,8 @@ label ch8_scene_02:
             designer "Oke. Kita tandai batasnya."
             "Mereka menyimpan versi uji yang dapat menjalankan satu rute demo secara lebih konsisten."
 
-            $ website_progress = min(100, website_progress + td_progress(5))
-            $ stress_level = max(0, stress_level - 3)
+            $ td_set_website_progress(min(100, website_progress + td_progress(5)))
+            $ td_set_stress_level(max(0, stress_level - 3))
 
         "Perbaiki beberapa sambungan booking, admin, dan simulasi sekaligus.":
             $ poin_bad += 1
@@ -308,8 +308,8 @@ label ch8_scene_02:
             coder "Iya. Tapi masih ada risiko alur yang belum kita tes."
             designer "Tulis begitu."
 
-            $ website_progress = min(100, website_progress + td_progress(6))
-            $ stress_level = min(100, stress_level + 2)
+            $ td_set_website_progress(min(100, website_progress + td_progress(6)))
+            $ td_set_stress_level(min(100, stress_level + 2))
 
     "Jane mencatat bagian yang berhasil mereka perbaiki malam itu."
     designer "Kita udah punya langkah yang lebih jelas."
@@ -360,31 +360,31 @@ label ch8_scene_02:
         "Gue istirahat dulu. Besok kita lanjut.":
             coder "Gue istirahat dulu. Besok kita lanjut."
             "Jane mengakhiri sesi. Luuk menutup laptop dan beristirahat sebelum kembali bekerja esok hari."
-            $ stress_level = max(0, stress_level - 6)
+            $ td_set_stress_level(max(0, stress_level - 6))
 
         "Kita ulang tes di laptop Jane dan perbaiki satu ketergantungan lokal." if stress_level < 65:
             coder "Kita ulang tes di laptop Jane dan perbaiki satu ketergantungan lokal."
             "Mereka menemukan satu pengaturan lokal lain, memperbaikinya, dan mengulang jalur yang terdampak di laptop Jane."
-            $ website_progress = min(100, website_progress + td_progress(3))
+            $ td_set_website_progress(min(100, website_progress + td_progress(3)))
             $ risiko_demo = max(0, risiko_demo - 1)
-            $ stress_level = max(0, stress_level - 2)
+            $ td_set_stress_level(max(0, stress_level - 2))
 
         "Jane, bantu gue tes satu bagian kecil dulu." if stress_level >= 65:
             coder "Jane, bantu gue tes satu bagian kecil dulu."
             designer "Oke. Satu bagian aja, habis itu berhenti."
-            $ stress_level = max(0, stress_level - 5)
+            $ td_set_stress_level(max(0, stress_level - 5))
             "Jane membantu mengulang satu tes dan Luuk membetulkan masalah kecil yang mereka temukan."
-            $ website_progress = min(100, website_progress + td_progress(2))
+            $ td_set_website_progress(min(100, website_progress + td_progress(2)))
             $ risiko_demo = max(0, risiko_demo - 1)
 
         "Kita ubah beberapa pengaturan sekaligus tanpa tes ulang di laptop Jane.":
             coder "Kita ubah beberapa pengaturan sekaligus tanpa tes ulang di laptop Jane."
             designer "Tapi kalau nggak dites ulang, masih ada risikonya."
             "Luuk memperbarui beberapa pengaturan, tetapi tidak sempat menguji seluruh perubahan di laptop Jane."
-            $ website_progress = min(100, website_progress + td_progress(4))
+            $ td_set_website_progress(min(100, website_progress + td_progress(4)))
             $ poin_bad += 2
             $ risiko_demo += 2
-            $ stress_level = min(100, stress_level + 6)
+            $ td_set_stress_level(min(100, stress_level + 6))
 
     jump ch8_scene_03
 
@@ -424,7 +424,7 @@ label ch8_scene_03:
     coder "Iya."
     "Jane menutup grup dan memeriksa galeri yang sekarang hanya dapat diuji menggunakan konten contoh."
 
-    $ stress_level = min(100, stress_level + 5)
+    $ td_set_stress_level(min(100, stress_level + 5))
 
     # MENU 07 — dialog biasa.
     menu:
@@ -489,13 +489,13 @@ label ch8_scene_03:
                 designer "Sekarang tidak terlihat seperti data museum yang sudah diverifikasi."
                 coder "Bagus."
 
-                $ website_progress = min(100, website_progress + td_progress(1))
+                $ td_set_website_progress(min(100, website_progress + td_progress(1)))
 
             "Jane menguji galeri dengan beberapa ukuran layar yang pernah dipakai sebelumnya."
             designer "Setidaknya tampilan demo bisa dijelaskan sesuai kondisinya."
             coder "Iya. Konten asli tetap belum selesai."
 
-            $ stress_level = max(0, stress_level - 1)
+            $ td_set_stress_level(max(0, stress_level - 1))
 
         "Tahan bagian koleksi yang belum terverifikasi dari demo.":
             $ keputusan_konten_ch8 = "tahan"
@@ -506,7 +506,7 @@ label ch8_scene_03:
             designer "Oke. Navigasi yang lain tetap kita tes."
             coder "Betul. Tapi saat presentasi, kita tetap harus jelaskan kekurangannya."
 
-            $ stress_level = max(0, stress_level - 1)
+            $ td_set_stress_level(max(0, stress_level - 1))
 
     "Luuk memeriksa lagi urutan presentasi sementara."
     designer "Bagian gue tetap jelasin desain dan pengujian tampilan."
@@ -561,7 +561,7 @@ label ch8_scene_04:
     designer "Terus gimana?"
     coder "Kita harus putuskan apakah memakai versi yang sudah cukup teruji, atau mencoba tambalan tambahan hari ini."
 
-    $ stress_level = min(100, stress_level + 3)
+    $ td_set_stress_level(min(100, stress_level + 3))
 
     # MENU 10 — dialog biasa.
     menu:
@@ -598,8 +598,8 @@ label ch8_scene_04:
 
             "Mereka menyimpan urutan demo dan daftar keterbatasan tanpa menambahkan perubahan berisiko."
 
-            $ website_progress = min(100, website_progress + td_progress(1))
-            $ stress_level = max(0, stress_level - 3)
+            $ td_set_website_progress(min(100, website_progress + td_progress(1)))
+            $ td_set_stress_level(max(0, stress_level - 3))
 
         "Coba satu paket perbaikan tambahan, lalu tes ulang sebisanya.":
             $ poin_bad += 2
@@ -620,8 +620,8 @@ label ch8_scene_04:
 
             "Perbaikan tambahan meningkatkan cakupan fungsi yang tersedia, tetapi belum membuktikan kestabilan semua jalur."
 
-            $ website_progress = min(100, website_progress + td_progress(4))
-            $ stress_level = min(100, stress_level + 3)
+            $ td_set_website_progress(min(100, website_progress + td_progress(4)))
+            $ td_set_stress_level(min(100, stress_level + 3))
 
     designer "Oke. Kita catat hasil yang bisa dipakai besok."
     coder "Iya. Jangan sampai lupa versi mana yang kita tes."
@@ -720,7 +720,7 @@ label ch8_scene_05:
     "Keputusan itu belum berada di tangan Luuk atau Jane."
     "Yang bisa mereka lakukan malam ini hanyalah menyiapkan hasil kerja sendiri dengan jujur."
 
-    $ stress_level = min(100, stress_level + 3)
+    $ td_set_stress_level(min(100, stress_level + 3))
 
     # MENU 13 — pilihan koordinasi kelompok (poin Good/True atau netral).
     menu:
@@ -762,6 +762,7 @@ label ch8_scene_05:
         coder "Iya. Tapi untuk fungsi website, tetap lihat hasil tes terakhir."
 
     "Jane mengembalikan laptopnya ke dalam tas."
+    
     designer "Lo udah siap?"
     coder "Siap menjelaskan yang gue kerjain. Kalau ditanya semua bakal berhasil, gue nggak bisa janji."
     designer "Gue juga."
@@ -790,6 +791,7 @@ label ch8_scene_05:
     "Ia masih ingat bagaimana kepalanya terasa penuh dan betapa sulitnya memutuskan harus mulai dari mana."
     "Ia juga ingat Jane meminta mereka kembali fokus pada satu masalah."
     "Hasilnya belum sempurna, tetapi mereka tidak lagi bekerja dengan menebak-nebak."
+
     designer "Luuk."
     coder "Apa?"
     designer "Malam ini jangan buka proyek sampai pagi."

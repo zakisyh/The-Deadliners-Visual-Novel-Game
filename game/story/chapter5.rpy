@@ -215,7 +215,7 @@ label ch5_scene_01:
     "Sore itu mereka belum menyelesaikan fitur baru."
     "Namun, daftar pekerjaan menjadi lebih jelas: halaman yang sudah terlihat bagus belum tentu siap digunakan."
     "Luuk mulai merasa bahwa waktu pengerjaan harus dimanfaatkan lebih teratur."
-    $ stress_level = min(100, stress_level + 2)
+    $ td_set_stress_level(min(100, stress_level + 2))
     jump ch5_scene_02
 
 
@@ -289,8 +289,8 @@ label ch5_scene_02:
             designer "Jadi pengunjung udah bisa lihat ringkasan?"
             coder "Bisa dalam pengujian ini. Belum bisa dibilang sistem booking lengkap."
             designer "Siap."
-            $ website_progress = min(100, website_progress + td_progress(5))
-            $ stress_level = max(0, stress_level - 2)
+            $ td_set_website_progress(min(100, website_progress + td_progress(5)))
+            $ td_set_stress_level(max(0, stress_level - 2))
 
         "Lanjutkan daftar pemesanan di halaman admin dulu.":
             $ fokus_utama_ch5 = "admin"
@@ -327,8 +327,8 @@ label ch5_scene_02:
             designer "Sekarang admin-nya udah lebih jelas."
             coder "Iya. Tapi integrasi datanya tetap perlu kita kerjain."
             designer "Catat."
-            $ website_progress = min(100, website_progress + td_progress(4))
-            $ stress_level = max(0, stress_level - 2)
+            $ td_set_website_progress(min(100, website_progress + td_progress(4)))
+            $ td_set_stress_level(max(0, stress_level - 2))
 
     "Jane melihat hasil pekerjaan di layar."
     designer "Akhirnya ada satu bagian yang kelihatan lebih beres."
@@ -569,7 +569,7 @@ label ch5_scene_03:
     "Luuk memperhatikan tanggal pada layar laptopnya."
     "Sudah beberapa minggu sejak pembagian tugas pertama, dan bahan Adrian belum kunjung tersedia."
     "Situasi itu mulai mengganggu pekerjaan yang sebenarnya dapat mereka lanjutkan."
-    $ stress_level = min(100, stress_level + 4)
+    $ td_set_stress_level(min(100, stress_level + 4))
     designer "Yaudah. Kita kerjain yang masih bisa dulu."
     coder "Sip."
     "Keduanya kembali ke pekerjaan masing-masing, tanpa memperpanjang perdebatan tentang Adrian hari itu."
@@ -614,7 +614,7 @@ label ch5_scene_04:
     coder "Bagus kita nemuin sekarang."
     designer "Iya, daripada pas presentasi."
     "Luuk menandai beberapa bagian yang perlu diperbaiki."
-    $ stress_level = min(100, stress_level + 2)
+    $ td_set_stress_level(min(100, stress_level + 2))
 
     # MENU 10 — candaan saat menguji website.
     menu:
@@ -695,8 +695,8 @@ label ch5_scene_04:
             "Alur pembayaran simulasi menjadi lebih jelas, tetapi belum terhubung penuh dengan seluruh sistem booking dan admin."
             designer "Lumayan. Sekarang urutan halamannya lebih masuk akal."
             coder "Iya. Tinggal nanti semua datanya disatukan."
-            $ website_progress = min(100, website_progress + td_progress(4))
-            $ stress_level = max(0, stress_level - 2)
+            $ td_set_website_progress(min(100, website_progress + td_progress(4)))
+            $ td_set_stress_level(max(0, stress_level - 2))
 
         "Uji dan rapikan galeri di berbagai ukuran layar.":
             $ fokus_lanjutan_ch5 = "galeri"
@@ -726,8 +726,8 @@ label ch5_scene_04:
             designer "Siap."
             "Tampilan galeri pada beberapa ukuran layar menjadi lebih konsisten."
             "Namun, seluruh konten koleksi masih menunggu bahan sebenarnya."
-            $ website_progress = min(100, website_progress + td_progress(3))
-            $ stress_level = max(0, stress_level - 2)
+            $ td_set_website_progress(min(100, website_progress + td_progress(3)))
+            $ td_set_stress_level(max(0, stress_level - 2))
 
     "Menjelang sore, keduanya menutup halaman pengujian."
     designer "Oke, hari ini hasilnya kelihatan."
@@ -769,31 +769,31 @@ label ch5_scene_04:
         "Main Marvel dua match aja, habis itu berhenti.":
             coder "Main Marvel dua match aja, habis itu berhenti."
             "Setelah menyimpan pekerjaan, mereka bermain dua pertandingan lewat voice call pada malam hari, lalu berhenti sesuai kesepakatan."
-            $ stress_level = max(0, stress_level - 5)
+            $ td_set_stress_level(max(0, stress_level - 5))
 
         "Kita rapikan tampilan form di layar kecil dan uji kembali." if stress_level < 65:
             coder "Kita rapikan tampilan form di layar kecil dan uji kembali."
             "Jane menemukan tombol yang tertutup pada layar kecil; Luuk membetulkan layout dan mereka menguji ulang."
-            $ website_progress = min(100, website_progress + td_progress(3))
+            $ td_set_website_progress(min(100, website_progress + td_progress(3)))
             $ risiko_demo = max(0, risiko_demo - 1)
-            $ stress_level = max(0, stress_level - 2)
+            $ td_set_stress_level(max(0, stress_level - 2))
 
         "Jane, bantu gue tes satu bagian kecil dulu." if stress_level >= 65:
             coder "Jane, bantu gue tes satu bagian kecil dulu."
             designer "Oke. Satu bagian aja, habis itu berhenti."
-            $ stress_level = max(0, stress_level - 5)
+            $ td_set_stress_level(max(0, stress_level - 5))
             "Jane membantu mengulang satu tes dan Luuk membetulkan masalah kecil yang mereka temukan."
-            $ website_progress = min(100, website_progress + td_progress(2))
+            $ td_set_website_progress(min(100, website_progress + td_progress(2)))
             $ risiko_demo = max(0, risiko_demo - 1)
 
         "Kita percepat perubahan tampilan form tanpa tes semua ukuran.":
             coder "Kita percepat perubahan tampilan form tanpa tes semua ukuran."
             designer "Tapi kalau nggak dites ulang, masih ada risikonya."
             "Mereka merapikan lebih banyak elemen form, tetapi melewatkan tes ulang ukuran layar yang lain."
-            $ website_progress = min(100, website_progress + td_progress(4))
+            $ td_set_website_progress(min(100, website_progress + td_progress(4)))
             $ poin_bad += 2
             $ risiko_demo += 2
-            $ stress_level = min(100, stress_level + 6)
+            $ td_set_stress_level(min(100, stress_level + 6))
 
     jump ch5_scene_05
 
@@ -930,7 +930,7 @@ label ch5_scene_05:
     "Ketika mereka memulai proyek ini, sembilan puluh hari terasa seperti waktu yang panjang."
     "Sekarang dua pertiga waktunya telah berlalu."
     "Website memang terus berkembang, tetapi beberapa bagian penting belum menjadi satu sistem yang siap ditunjukkan."
-    $ stress_level = min(100, stress_level + 3)
+    $ td_set_stress_level(min(100, stress_level + 3))
 
     designer "Lo kenapa diam?"
     coder "Lagi ngitung di kepala."

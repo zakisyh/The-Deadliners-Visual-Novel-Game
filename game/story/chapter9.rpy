@@ -37,29 +37,29 @@ label ch9_scene_01:
     designer "Layar nanti lo yang share, ya."
     coder "Iya. Lo jelasin alurnya."
     designer "Oke. Sebelum itu, coba kita selesain pemeriksaan yang kemarin belum sempat."
-    $ stress_level = min(100, stress_level + 3)
+    $ td_set_stress_level(min(100, stress_level + 3))
 
     menu:
         "Sarapan dan minum dulu, biar bisa mikir.":
             coder "Sarapan dan minum dulu, biar bisa mikir."
             designer "Oke. Gue tunggu. Jangan lama-lama."
             "Luuk menyisihkan beberapa menit untuk makan dan menyiapkan air minum."
-            $ stress_level = max(0, stress_level - 6)
+            $ td_set_stress_level(max(0, stress_level - 6))
         "Kita cek catatan demo dulu, pelan-pelan." if stress_level < 65:
             coder "Kita cek catatan demo dulu, pelan-pelan."
             designer "Sip. Coba urutkan dari beranda."
             "Mereka menyusun urutan berbagi layar dan data percobaan sebelum menyentuh kode."
-            $ stress_level = max(0, stress_level - 2)
+            $ td_set_stress_level(max(0, stress_level - 2))
         "Jane, bantu gue baca daftar tes satu per satu." if stress_level >= 65:
             coder "Jane, bantu gue baca daftar tes satu per satu."
             designer "Oke. Gue bacain. Lo fokus satu langkah dulu."
             "Jane memandu pemeriksaan singkat dari catatannya."
-            $ stress_level = max(0, stress_level - 6)
+            $ td_set_stress_level(max(0, stress_level - 6))
         "Langsung aja, gue pengin cepat selesai.":
             coder "Langsung aja, gue pengin cepat selesai."
             designer "Oke. Tapi jangan sampai salah buka versi."
             "Luuk bergegas membuka beberapa jendela sekaligus dan melewatkan persiapan catatan pribadi."
-            $ stress_level = min(100, stress_level + 4)
+            $ td_set_stress_level(min(100, stress_level + 4))
 
     jump ch9_scene_02
 
@@ -90,20 +90,20 @@ label ch9_scene_02:
     designer "Bahan Adrian tetap nggak ada. Kita jelasin batasan itu."
     coder "Iya. Jangan bilang koleksi final."
     "Perbaikan tersebut menambah bagian yang dapat didemonstrasikan, tetapi belum menjamin seluruh jalur stabil."
-    $ website_progress = min(100, website_progress + td_progress(8))
+    $ td_set_website_progress(min(100, website_progress + td_progress(8)))
     "Mereka mengulang tes pada versi yang akan dibawa ke meeting."
     if risiko_demo <= 2:
         "Alur booking, ringkasan, daftar pesanan uji, serta konfirmasi simulasi dapat diulang dengan hasil yang sesuai pada skenario yang disiapkan."
         $ website_stabil = True
         designer "Hasilnya sama di laptop gue."
         coder "Oke. Simpan versi ini."
-        $ stress_level = max(0, stress_level - 3)
+        $ td_set_stress_level(max(0, stress_level - 3))
     else:
         "Beberapa skenario masih memperlihatkan ketidaksesuaian data atau status. Waktu yang tersisa tidak cukup untuk mengulang semua pengujian yang pernah dilewatkan."
         $ website_stabil = False
         designer "Yang belum konsisten jangan dianggap lolos."
         coder "Iya. Kita punya jalur dasar dan cadangan, tapi belum stabil semuanya."
-        $ stress_level = min(100, stress_level + 4)
+        $ td_set_stress_level(min(100, stress_level + 4))
     "Notifikasi pengingat meeting muncul."
     designer "Udah waktunya."
     coder "Iya."
@@ -258,6 +258,7 @@ label ch9_scene_05:
         "Makasih udah bareng gue sampai sekarang.":
             coder "Makasih udah bareng gue sampai sekarang."
             designer "Sama-sama. Kita emang ngerjainnya bareng."
+            
     "Untuk pertama kalinya selama tiga bulan terakhir, mereka tidak membuat jadwal pengerjaan baru."
     "Yang tersisa sekarang adalah hasil penilaian."
 

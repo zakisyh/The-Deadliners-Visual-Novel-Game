@@ -171,7 +171,7 @@ label ch7_scene_01:
 
     "Mereka menetapkan urutan pengujian untuk beberapa hari berikutnya."
     "Sisa waktu sudah cukup pendek sehingga satu masalah kecil bisa mengganggu jadwal pekerjaan lain."
-    $ stress_level = min(100, stress_level + 3)
+    $ td_set_stress_level(min(100, stress_level + 3))
     jump ch7_scene_02
 
 
@@ -248,8 +248,8 @@ label ch7_scene_02:
             coder "Belum. Belum semua kasus gagal, penyimpanan permanen, dan halaman admin kita pastikan."
             designer "Oke. Tulis: alur booking lokal lebih siap diuji."
             "Mereka menyimpan hasil tes tanpa menganggap seluruh sistem telah selesai."
-            $ website_progress = min(100, website_progress + td_progress(6))
-            $ stress_level = max(0, stress_level - 2)
+            $ td_set_website_progress(min(100, website_progress + td_progress(6)))
+            $ td_set_stress_level(max(0, stress_level - 2))
 
         "Utamakan daftar admin, detail pesanan, dan status data uji.":
             $ prioritas_integrasi_ch7 = "admin"
@@ -283,8 +283,8 @@ label ch7_scene_02:
             designer "Tapi belum berarti semua booking otomatis masuk?"
             coder "Betul. Yang belum terhubung tetap masuk daftar."
             "Halaman admin menjadi lebih bisa didemonstrasikan, tanpa mengklaim integrasi penuh."
-            $ website_progress = min(100, website_progress + td_progress(5))
-            $ stress_level = max(0, stress_level - 2)
+            $ td_set_website_progress(min(100, website_progress + td_progress(5)))
+            $ td_set_stress_level(max(0, stress_level - 2))
 
     "Jane memeriksa pekerjaan yang baru disimpan."
     designer "Oke, ada hasilnya."
@@ -432,7 +432,7 @@ label ch7_scene_03:
             coder "Oke. Sambil nunggu, kita tetap kerjain bagian lain."
             designer "Iya. Tapi kali ini kita harus tindak lanjuti."
             "Jane menyimpan pesan tersebut. Setidaknya, mereka sudah memberikan satu kesempatan lagi kepada Adrian."
-            $ stress_level = min(100, stress_level + 2)
+            $ td_set_stress_level(min(100, stress_level + 2))
 
         "Siapkan galeri demo dengan placeholder yang diberi label jelas.":
             $ poin_true += 2
@@ -446,14 +446,14 @@ label ch7_scene_03:
             coder "Iya. Tapi bahan asli tetap belum tersedia."
             designer "Masuk daftar kendala yang harus kita sampaikan."
             "Tampilan galeri demo menjadi lebih jelas, meskipun ini tidak menggantikan pekerjaan Adrian."
-            $ website_progress = min(100, website_progress + td_progress(2))
-            $ stress_level = max(0, stress_level - 1)
+            $ td_set_website_progress(min(100, website_progress + td_progress(2)))
+            $ td_set_stress_level(max(0, stress_level - 1))
 
     "Luuk kembali melihat daftar fitur yang harus diperiksa sebelum latihan demo."
     coder "Jangan sampai masalah konten bikin kita berhenti ngetes booking."
     designer "Iya. Dua-duanya perlu ditangani, tapi kerjaan kita tetap lanjut."
     "Delapan hari tersisa, dan urusan galeri belum dapat dianggap selesai."
-    $ stress_level = min(100, stress_level + 4)
+    $ td_set_stress_level(min(100, stress_level + 4))
     jump ch7_scene_04
 
 
@@ -495,7 +495,7 @@ label ch7_scene_04:
     designer "Jadi bukan cuma satu bug."
     coder "Iya."
     "Luuk memeriksa waktu dan menatap daftar perbaikan."
-    $ stress_level = min(100, stress_level + 3)
+    $ td_set_stress_level(min(100, stress_level + 3))
 
     # MENU 10 — dialog biasa.
     menu:
@@ -547,8 +547,8 @@ label ch7_scene_04:
                 coder "Iya. Kita catat sebagai pekerjaan berikutnya, jangan dianggap sudah aman."
             "Mereka mengulangi rangkaian yang sama dan menyimpan hasil tes yang berhasil serta yang belum."
             "Satu bug penghambat pada jalur pengunjung berkurang, tetapi alur produksi lengkap belum dijamin stabil."
-            $ website_progress = min(100, website_progress + td_progress(4))
-            $ stress_level = max(0, stress_level - 2)
+            $ td_set_website_progress(min(100, website_progress + td_progress(4)))
+            $ td_set_stress_level(max(0, stress_level - 2))
 
         "Uji pengelolaan pesanan dan halaman konfirmasi simulasi.":
             $ fokus_pengujian_ch7 = "pengelola"
@@ -573,8 +573,8 @@ label ch7_scene_04:
                 coder "Iya. Jadi hari ini kita nggak menganggapnya siap diuji. Kita fokus pada data admin contoh."
             "Mereka memperbaiki satu masalah pada halaman lanjutan dan menyimpan hasil uji dengan status yang jelas."
             "Alur pengelolaan pada data contoh menjadi lebih mudah didemonstrasikan, tanpa menjadikannya sistem produksi lengkap."
-            $ website_progress = min(100, website_progress + td_progress(3))
-            $ stress_level = max(0, stress_level - 2)
+            $ td_set_website_progress(min(100, website_progress + td_progress(3)))
+            $ td_set_stress_level(max(0, stress_level - 2))
 
     designer "Hari ini ada yang berhasil kita beresin."
     coder "Iya."
@@ -611,31 +611,31 @@ label ch7_scene_04:
         "Istirahat dan tidur cukup malam ini.":
             coder "Istirahat dan tidur cukup malam ini."
             "Luuk dan Jane menyimpan pekerjaan. Malam itu keduanya berhenti lebih awal dan tidur cukup."
-            $ stress_level = max(0, stress_level - 6)
+            $ td_set_stress_level(max(0, stress_level - 6))
 
         "Kita uji ulang navigasi dan simpan versi cadangan yang bisa dibuka." if stress_level < 65:
             coder "Kita uji ulang navigasi dan simpan versi cadangan yang bisa dibuka."
             "Mereka memperbaiki satu tautan kembali, menguji ulang jalur tersebut, lalu menyimpan salinan yang bisa dibuka."
-            $ website_progress = min(100, website_progress + td_progress(3))
+            $ td_set_website_progress(min(100, website_progress + td_progress(3)))
             $ risiko_demo = max(0, risiko_demo - 1)
-            $ stress_level = max(0, stress_level - 2)
+            $ td_set_stress_level(max(0, stress_level - 2))
 
         "Jane, bantu gue tes satu bagian kecil dulu." if stress_level >= 65:
             coder "Jane, bantu gue tes satu bagian kecil dulu."
             designer "Oke. Satu bagian aja, habis itu berhenti."
-            $ stress_level = max(0, stress_level - 5)
+            $ td_set_stress_level(max(0, stress_level - 5))
             "Jane membantu mengulang satu tes dan Luuk membetulkan masalah kecil yang mereka temukan."
-            $ website_progress = min(100, website_progress + td_progress(2))
+            $ td_set_website_progress(min(100, website_progress + td_progress(2)))
             $ risiko_demo = max(0, risiko_demo - 1)
 
         "Kita tambahkan perbaikan cepat tanpa memeriksa ulang versi cadangan.":
             coder "Kita tambahkan perbaikan cepat tanpa memeriksa ulang versi cadangan."
             designer "Tapi kalau nggak dites ulang, masih ada risikonya."
             "Luuk mengubah beberapa bagian navigasi tetapi belum menguji ulang salinan cadangannya."
-            $ website_progress = min(100, website_progress + td_progress(4))
+            $ td_set_website_progress(min(100, website_progress + td_progress(4)))
             $ poin_bad += 2
             $ risiko_demo += 2
-            $ stress_level = min(100, stress_level + 6)
+            $ td_set_stress_level(min(100, stress_level + 6))
 
     jump ch7_scene_05
 
@@ -714,7 +714,7 @@ label ch7_scene_05:
     "Luuk menatap tanggal di pojok layar laptopnya."
     "Jumlah hari yang dulu terasa panjang sekarang hampir habis."
     "Ia sadar mereka masih punya pekerjaan penting dan hanya sedikit waktu untuk mengulang pengujian."
-    $ stress_level = min(100, stress_level + 5)
+    $ td_set_stress_level(min(100, stress_level + 5))
 
     # MENU 13 — dialog biasa.
     menu:

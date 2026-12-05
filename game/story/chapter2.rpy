@@ -63,33 +63,22 @@ label ch2_scene_01:
     # Lokasi: Area duduk dekat perpustakaan kampus.
 
     "Seminggu telah berlalu sejak kelompok Museum Arunika menyepakati pembagian tugas."
-
     "Dalam tujuh hari itu, Luuk mulai menyusun struktur website. Jane membuat beberapa rancangan halaman. Namun, keduanya juga disibukkan dengan kuliah, tugas mata kuliah lain, dan aktivitas yang jauh lebih menyenangkan daripada mengerjakan tugas akhir."
-
     "Hari ini, mereka berencana memperlihatkan hasil awal pekerjaan masing-masing."
-
     "Luuk berjalan menuju area duduk dekat perpustakaan. Dari kejauhan, ia melihat Jane sedang menatap layar laptopnya."
 
     coder "Pagi."
-
     designer "Pagi. Sini."
-
     coder "Udah lama?"
-
     designer "Nggak. Baru buka laptop."
-
     coder "Kirain gue telat."
-
     designer "Jam berapa sekarang?"
 
     "Luuk memeriksa ponselnya."
 
     coder "Masih sesuai jadwal."
-
     designer "Wih."
-
     coder "Kenapa?"
-
     designer "Nggak apa-apa. Jarang aja."
 
 
@@ -101,281 +90,172 @@ label ch2_scene_01:
     menu:
 
         "Emangnya gue sering telat?":
-
             coder "Emangnya gue sering telat?"
-
             designer "Lo nanya serius?"
-
             coder "Iya."
-
             designer "Mau gue jawab jujur?"
-
             coder "Nggak jadi."
-
             designer "Nah."
 
 
         "Gue juga heran bisa tepat waktu.":
-
             coder "Gue juga heran bisa tepat waktu."
-
             designer "Setidaknya lo sadar."
-
             coder "Harusnya lo bangga."
-
             designer "Iya, selamat. Prestasi pertama semester ini."
-
             coder "Makasih, sangat memotivasi."
 
 
         "Fokus ke tugas aja, jangan bahas reputasi gue.":
-
             coder "Fokus ke tugas aja, jangan bahas reputasi gue."
-
             designer "Waduh. Profesional banget hari ini."
-
             coder "Tentu saja."
-
             designer "Bentar, gue foto dulu. Takutnya besok hilang."
-
             coder "Apanya?"
-
             designer "Jiwa profesional lo."
 
 
     # ========================================================
     # LANJUTAN SCENE 01
     # ========================================================
-
     "Jane menggeser laptopnya ke arah Luuk."
 
     designer "Udah, nih. Gue mau nunjukin wireframe."
-
     coder "Oh, udah ada?"
-
     designer "Ada. Nggak semuanya, ya."
-
     coder "Iya, coba."
 
     "Pada layar terlihat rancangan sederhana halaman utama Museum Arunika. Terdapat bagian informasi museum, beberapa kotak gambar, dan tombol menuju halaman pemesanan tiket."
 
     designer "Ini berandanya."
-
     coder "Hmm."
-
     designer "Jangan hmm doang."
-
     coder "Gue lagi lihat."
-
     designer "Terus?"
-
     coder "Bagus."
-
     designer "Nah, kan bisa ngomong."
-
     coder "Tombol pesan tiketnya mau ditaruh di sini?"
-
     designer "Iya. Biar pengunjung langsung lihat."
-
     coder "Masuk akal."
-
     designer "Terus ini kalau discroll ada penjelasan singkat museum."
-
     coder "Oh, oke."
-
     designer "Bagian koleksinya masih kotak kosong. Gue belum punya gambar."
-
     coder "Placeholder dulu?"
-
     designer "Iya. Nanti kalau bahan dari Adrian udah ada, tinggal diganti."
 
     "Jane berpindah ke rancangan halaman lain."
 
     designer "Ini halaman booking."
-
     coder "Oh."
-
     designer "Ada pilihan tanggal, jumlah tiket, sama data pengunjung."
-
     coder "Kalau jumlah tiketnya berubah, totalnya juga harus ikut berubah."
-
     designer "Iya. Bisa, kan?"
-
     coder "Bisa dibuat. Cuma belum gue kerjain."
-
     designer "Oke."
-
     coder "Yang bagian konfirmasi juga belum?"
-
     designer "Belum. Gue mau lihat dulu form-nya bakal kayak gimana."
-
     coder "Sip."
-
     designer "Lo sendiri udah ada hasil?"
-
     coder "Ada. Tapi jangan berharap banyak."
-
     designer "Waduh."
 
     "Luuk mengeluarkan laptop dan membuka folder proyek."
 
     coder "Gue udah bikin struktur folder sama file awal."
-
     designer "Terus?"
-
     coder "Halaman berandanya masih polos. Gue juga mulai bikin bagian form tiket."
-
     designer "Udah bisa dipakai?"
-
     coder "Belum. Masih nyusun."
-
     designer "Coba buka."
 
     "Luuk membuka website versi lokal."
-
     "Halaman yang muncul jauh lebih sederhana dibandingkan desain Jane."
 
     designer "..."
-
     coder "Apa?"
-
     designer "Nggak, gue lagi membayangkan hasil akhirnya."
-
     coder "Sekarang masih versi mentah."
-
     designer "Iya, gue tahu."
-
     coder "CSS-nya juga belum banyak."
-
     designer "Nanti kita samain sama desain."
-
     coder "Nah."
-
 
     # ========================================================
     # MENU 02 — CANDAAN TAMPILAN WEBSITE LUUK
     # Tiga opsi.
     # ========================================================
-
     menu:
 
         "Ini gaya minimalis.":
-
             coder "Ini gaya minimalis."
-
             designer "Minimalis atau belum dikerjain?"
-
             coder "Dua-duanya bisa benar."
-
             designer "Oke, jawaban aman."
 
-
         "Makanya gue butuh desainer.":
-
             coder "Makanya gue butuh desainer."
-
             designer "Untung ada gue."
-
             coder "Iya, iya."
-
             designer "Coba bilang sekali lagi."
-
             coder "Nggak."
 
-
         "Jangan dihina dulu, masih bayi.":
-
             coder "Jangan dihina dulu. Websitenya masih bayi."
-
             designer "Gue belum menghina."
-
             coder "Tatapan lo udah."
-
             designer "Perasaan lo aja."
-
 
     # ========================================================
     # LANJUTAN SCENE 01
     # ========================================================
-
     "Setelah bercanda, keduanya kembali melihat catatan pembagian kerja yang sudah dikirim Jane pada pertemuan pertama."
 
     designer "Berarti buat minggu ini kita udah ada beberapa hasil."
-
     coder "Iya. Walaupun masih awal."
-
     designer "Nanti tinggal kita gabungin."
-
     coder "Jangan langsung semuanya. Yang form harus dites dulu."
-
     designer "Oke."
-
     designer "Eh, Adrian mana?"
 
     "Luuk melihat sekeliling."
 
     coder "Belum datang."
-
     designer "Gue kemarin udah ingetin di grup, kan?"
-
     coder "Iya."
-
     designer "Coba cek."
 
     "Luuk membuka grup Museum Arunika."
-
     "Pesan pengingat pertemuan terlihat di antara percakapan sebelumnya. Belum ada pembaruan pekerjaan dari Adrian."
 
     coder "Belum ada kabar baru."
-
     designer "Hmm."
-
     coder "Coba tanya progresnya aja."
-
     designer "Oke."
 
     "Jane mengirim pesan."
-
     "Jane (grup): Guys, gimana progress minggu ini?"
-
     "Jane (grup): Adrian, gambar sama deskripsinya udah ada?"
-
     "Beberapa saat berlalu."
-
     "Tidak ada balasan."
 
     coder "Mungkin belum lihat."
-
     designer "Iya. Nanti juga dibales."
-
     coder "Yang penting kita udah ada bahan buat lanjut."
-
     designer "Iya. Gue mau lanjut wireframe galeri dulu."
-
     coder "Gue form tiket."
-
     designer "Oke."
 
     "Jane menutup beberapa tab di laptopnya."
 
     coder "Banyak amat tab lo."
-
     designer "Yang ini buat museum. Yang itu buat tugas lain."
-
     coder "PBO?"
-
     designer "Bukan. Yang Kecerdasan Buatan."
-
     coder "Oh, iya. Gue juga belum selesai."
-
     designer "Terus masih ada Pancasila."
-
     coder "Jangan diingetin."
-
     designer "Kenapa?"
-
     coder "Baru inget."
-
     designer "Lah."
 
     "Jane tertawa."
@@ -389,49 +269,32 @@ label ch2_scene_01:
     menu:
 
         "Tugasnya bisa antre nggak, sih?":
-
             coder "Tugasnya bisa antre nggak, sih?"
-
             designer "Maksud lo?"
-
             coder "Satu selesai dulu, baru yang lain muncul."
-
             designer "Coba lo bilang ke semua dosen."
-
             coder "Nggak jadi."
-
             designer "Nah."
 
-
         "Kayaknya semester ini isinya tugas semua.":
-
             coder "Kayaknya semester ini isinya tugas semua."
-
             designer "Emang ada semester yang nggak begitu?"
-
             coder "Gue masih berharap."
-
             designer "Semangat berharapnya."
-
             coder "Makasih."
-
 
     # ========================================================
     # PENUTUP SCENE 01
     # ========================================================
-
     designer "Yaudah. Nanti bagi waktu aja."
-
     coder "Iya. Yang penting hari ini udah ada yang bisa kita lihat."
 
     "Mereka menyimpan hasil pekerjaan masing-masing sebelum meninggalkan tempat itu."
-
     "Belum banyak yang selesai."
-
     "Namun, keduanya merasa proyek mereka sudah mulai bergerak."
 
     # Website Progress bertambah 3 setelah Scene 01.
-    $ website_progress = min(100, website_progress + td_progress(3))
+    $ td_set_website_progress(min(100, website_progress + td_progress(3)))
 
     jump ch2_scene_02
 
@@ -548,10 +411,10 @@ label ch2_scene_02:
             $ form_tiket_dikerjakan_dulu = True
 
             # Kemajuan website bertambah 3.
-            $ website_progress = min(100, website_progress + td_progress(3))
+            $ td_set_website_progress(min(100, website_progress + td_progress(3)))
 
             # Sedikit menambah stres.
-            $ stress_level = min(100, stress_level + 2)
+            $ td_set_stress_level(min(100, stress_level + 2))
 
             "Luuk (chat): Bentar, gue beresin form ini dulu."
 
@@ -595,7 +458,7 @@ label ch2_scene_02:
             $ form_tiket_dikerjakan_dulu = False
 
             # Kemajuan website hanya bertambah 1.
-            $ website_progress = min(100, website_progress + td_progress(1))
+            $ td_set_website_progress(min(100, website_progress + td_progress(1)))
 
             "Luuk (chat): Oke, satu match dulu."
 
@@ -630,7 +493,7 @@ label ch2_scene_02:
             coder "Yaudah."
 
             "Setelah beberapa pertandingan, mereka akhirnya berhenti."
-            $ stress_level = min(100, stress_level + 3)
+            $ td_set_stress_level(min(100, stress_level + 3))
 
             designer "Oke. Gue mau lanjut desain bentar."
 
@@ -1054,7 +917,7 @@ label ch2_scene_03:
             # Pemain memilih mengutamakan fungsi website.
             $ prioritas_pengerjaan_website = "fungsi"
 
-            $ website_progress = min(100, website_progress + td_progress(2))
+            $ td_set_website_progress(min(100, website_progress + td_progress(2)))
 
             coder "Alur booking-nya kita bikin jalan dulu."
 
@@ -1094,7 +957,7 @@ label ch2_scene_03:
             # Pemain memilih mengutamakan desain website.
             $ prioritas_pengerjaan_website = "desain"
 
-            $ website_progress = min(100, website_progress + td_progress(2))
+            $ td_set_website_progress(min(100, website_progress + td_progress(2)))
 
             coder "Kita samain tampilannya dulu sama desain lo."
 
@@ -1271,7 +1134,7 @@ label ch2_scene_03:
 
     "Sepertinya, hari ini belum cukup melelahkan untuk membuat mereka melewatkan satu pertandingan."
 
-    $ website_progress = min(100, website_progress + td_progress(3))
+    $ td_set_website_progress(min(100, website_progress + td_progress(3)))
 
     jump ch2_scene_04
 
@@ -1335,7 +1198,7 @@ label ch2_scene_04:
 
     "Adrian (grup): Belum."
     
-    $ stress_level = min(100, stress_level + 3)
+    $ td_set_stress_level(min(100, stress_level + 3))
 
     "Luuk (grup): Oh, oke. Kalau ada yang susah bilang aja, ya."
 
@@ -1738,7 +1601,7 @@ label ch2_scene_04:
 
     "Belum ada yang menyangka bahwa bagian tersebut pada akhirnya harus mereka kerjakan sendiri."
 
-    $ website_progress = min(100, website_progress + td_progress(1))
+    $ td_set_website_progress(min(100, website_progress + td_progress(1)))
 
     jump ch2_scene_05
 
@@ -1999,90 +1862,53 @@ label ch2_scene_05:
     # ========================================================
     # LANJUTAN SCENE 05
     # ========================================================
-
     "Pertandingan berikutnya akhirnya dimulai."
-
     "Setelah beberapa waktu, mereka berhenti bermain."
 
     # Luuk merasa lebih santai setelah bermain bersama Jane.
-    $ stress_level = max(0, stress_level - 5)
+    $ td_set_stress_level(max(0, stress_level - 5))
 
     "Luuk kembali membuka folder Museum Arunika."
 
     designer "Eh, ngomong-ngomong."
-
     coder "Hm?"
-
     designer "Museum kita udah sampai mana, ya?"
-
     coder "Udah ada halaman awal, form tiket sebagian, sama desain lo."
-
     designer "Oh, iya."
-
     coder "Galeri masih nunggu bahan."
-
     designer "Iya. Nanti gue lanjut."
-
     coder "Gue juga mau lanjut bagian booking."
-
     designer "Terus halaman admin?"
-
     coder "Belum."
-
     designer "Pembayarannya?"
-
     coder "Belum juga."
-
     designer "Oh."
 
     "Jane terdiam sebentar."
 
     designer "Yaudah, nanti satu-satu."
-
     coder "Iya. Masih ada waktu."
-
     designer "Betul."
-
     designer "Eh, kalau websitenya udah jadi, kita cobain pesan tiket nggak?"
-
     coder "Ya harus dicoba."
-
     designer "Maksud gue, kita jadi pengunjung."
-
     coder "Oh."
-
     designer "Gue pesan lima tiket."
-
     coder "Buat siapa?"
-
     designer "Nggak tahu. Tes aja."
-
     coder "Jangan lupa pembayarannya simulasi."
-
     designer "Iya. Kalau beneran, gue nggak jadi."
-
     coder "Lah."
-
     designer "Kan cuma mau ngetes."
-
     coder "Yaudah, nanti pas fitur tiketnya udah jalan."
-
     designer "Oke."
-
     coder "Terus kalau udah jadi, lo yang cek tampilannya."
-
     designer "Siap."
-
     coder "Kalau ada tombol yang geser dua pixel, jangan langsung panik."
-
     designer "Tiga pixel boleh?"
-
     coder "..."
-
     designer "Bercanda."
-
     coder "Gue nggak yakin."
-
     designer "Lo beneran takut gue nyuruh revisi lagi?"
 
 
@@ -2092,105 +1918,62 @@ label ch2_scene_05:
     # Dua opsi.
     # Hanya mengubah dialog.
     # ========================================================
-
     menu:
 
         "Bukan takut. Gue cuma siap-siap mental.":
-
             coder "Bukan takut. Gue cuma siap-siap mental."
-
             designer "Separah itu?"
-
             coder "Kemarin dua pixel. Besok bisa satu."
-
             designer "Kalau memang perlu."
-
             coder "Nah, kan."
 
 
         "Asal jangan revisi pas gue udah ngantuk.":
-
             coder "Asal jangan revisi pas gue udah ngantuk."
-
             designer "Emang biasanya lo ngoding jam berapa?"
-
             coder "Tergantung."
-
             designer "Berarti gue harus nebak."
-
             coder "Mending besok aja revisinya."
-
             designer "Yaudah, besok."
 
 
     # ========================================================
     # PENUTUP CHAPTER 02
     # ========================================================
-
     "Jane tertawa."
-
     "Obrolan kembali beralih ke tugas kuliah dan rencana hari berikutnya."
 
     designer "Besok gue kayaknya nggak ke kontrakan dulu."
-
     coder "Kenapa?"
-
     designer "Mau nyelesain tugas yang lain."
-
     coder "Oke."
-
     designer "Kalau sempat, gue lanjutin desain museum."
-
     coder "Sip. Gue juga."
-
     designer "Nanti kalau ada error, kabarin."
-
     coder "Lo mau bantu debugging?"
-
     designer "Nggak. Mau tahu aja."
-
     coder "Kirain."
-
     designer "Tapi kalau tampilan yang bermasalah, gue bantu."
-
     coder "Nah, itu baru."
-
     designer "Kan bagian gue."
-
     coder "Iya."
 
     "Percakapan diakhiri tidak lama kemudian."
-
     "Luuk menutup voice call."
-
     "Ia sempat melihat daftar file proyek sebelum mematikan laptop."
-
     "Website Museum Arunika sudah memiliki bentuk awal."
-
     "Beberapa rancangan halaman selesai. Sebagian fungsi mulai bekerja. Ada pula bagian yang belum disentuh sama sekali."
-
     "Bahan dari Adrian masih belum tersedia."
-
     "Namun, tidak ada yang terasa terlalu mendesak."
-
     "Luuk dan Jane tetap bekerja ketika ada kesempatan."
-
     "Hanya saja, kesempatan itu sering dibagi dengan banyak hal lain."
-
     "Dan mereka belum menyadari betapa cepatnya hari-hari akan berlalu."
-
     "Lima belas hari telah berlalu sejak dosen memberikan tugas akhir."
-
     "Tujuh puluh lima hari masih tersisa."
-
     "Bagi Luuk dan Jane, angka itu masih terdengar besar."
-
     "Masih ada waktu untuk memperbaiki tampilan."
-
     "Masih ada waktu untuk menyelesaikan fitur tiket."
-
     "Masih ada waktu untuk mengurus database, halaman admin, dan pembayaran simulasi."
-
     "Setidaknya, itulah yang mereka pikirkan."
 
 

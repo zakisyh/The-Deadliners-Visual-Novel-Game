@@ -328,7 +328,7 @@ label ch6_scene_01:
     "Mereka belum sepenuhnya khawatir, tetapi mulai memperlakukan waktu yang tersisa sebagai batas yang nyata."
 
     # Tekanan meningkat karena deadline semakin dekat.
-    $ stress_level = min(100, stress_level + 2)
+    $ td_set_stress_level(min(100, stress_level + 2))
 
     jump ch6_scene_02
 
@@ -466,8 +466,8 @@ label ch6_scene_02:
             designer "Oke, gue catat."
 
             # Progress +5, Stress -2.
-            $ website_progress = min(100, website_progress + td_progress(5))
-            $ stress_level = max(0, stress_level - 2)
+            $ td_set_website_progress(min(100, website_progress + td_progress(5)))
+            $ td_set_stress_level(max(0, stress_level - 2))
 
 
         "Perbaiki validasi input dan pesan kesalahan dulu.":
@@ -528,8 +528,8 @@ label ch6_scene_02:
             # Hasil pekerjaan jalur kedua.
 
             # Progress +4, Stress -2.
-            $ website_progress = min(100, website_progress + td_progress(4))
-            $ stress_level = max(0, stress_level - 2)
+            $ td_set_website_progress(min(100, website_progress + td_progress(4)))
+            $ td_set_stress_level(max(0, stress_level - 2))
 
 
     # --------------------------------------------------------
@@ -799,7 +799,7 @@ label ch6_scene_03:
     "Keduanya diam sebentar, lalu kembali melihat laptop masing-masing."
 
     # Stress meningkat karena ketidakpastian bahan Adrian.
-    $ stress_level = min(100, stress_level + 5)
+    $ td_set_stress_level(min(100, stress_level + 5))
 
     "Jane membuka daftar hasil tes yang sudah dibuat."
 
@@ -1055,7 +1055,7 @@ label ch6_scene_04:
     designer "Iya, sih."
 
     # Stress naik karena integrasi masih bermasalah.
-    $ stress_level = min(100, stress_level + 3)
+    $ td_set_stress_level(min(100, stress_level + 3))
 
 
     # --------------------------------------------------------
@@ -1185,8 +1185,8 @@ label ch6_scene_04:
 
 
             # Hasil pilihan admin.
-            $ website_progress = min(100, website_progress + td_progress(5))
-            $ stress_level = max(0, stress_level - 2)
+            $ td_set_website_progress(min(100, website_progress + td_progress(5)))
+            $ td_set_stress_level(max(0, stress_level - 2))
 
 
         "Rapikan perpindahan dari ringkasan ke pembayaran simulasi.":
@@ -1260,8 +1260,8 @@ label ch6_scene_04:
 
 
             # Hasil pilihan pembayaran.
-            $ website_progress = min(100, website_progress + td_progress(4))
-            $ stress_level = max(0, stress_level - 2)
+            $ td_set_website_progress(min(100, website_progress + td_progress(4)))
+            $ td_set_stress_level(max(0, stress_level - 2))
 
 
     # --------------------------------------------------------
@@ -1335,31 +1335,31 @@ label ch6_scene_04:
         "Makan dulu, baru lanjut besok.":
             coder "Makan dulu, baru lanjut besok."
             "Mereka membeli makan, membicarakan tugas kuliah lain, dan mengakhiri pekerjaan hari itu."
-            $ stress_level = max(0, stress_level - 3)
+            $ td_set_stress_level(max(0, stress_level - 3))
 
         "Kita perbaiki cara halaman menampilkan status kosong dan gagal." if stress_level < 65:
             coder "Kita perbaiki cara halaman menampilkan status kosong dan gagal."
             "Luuk memperbaiki pesan data kosong dan Jane mengulang dua skenario gagal dengan data contoh."
-            $ website_progress = min(100, website_progress + td_progress(3))
+            $ td_set_website_progress(min(100, website_progress + td_progress(3)))
             $ risiko_demo = max(0, risiko_demo - 1)
-            $ stress_level = max(0, stress_level - 2)
+            $ td_set_stress_level(max(0, stress_level - 2))
 
         "Jane, bantu gue tes satu bagian kecil dulu." if stress_level >= 65:
             coder "Jane, bantu gue tes satu bagian kecil dulu."
             designer "Oke. Satu bagian aja, habis itu berhenti."
-            $ stress_level = max(0, stress_level - 5)
+            $ td_set_stress_level(max(0, stress_level - 5))
             "Jane membantu mengulang satu tes dan Luuk membetulkan masalah kecil yang mereka temukan."
-            $ website_progress = min(100, website_progress + td_progress(2))
+            $ td_set_website_progress(min(100, website_progress + td_progress(2)))
             $ risiko_demo = max(0, risiko_demo - 1)
 
         "Kita tambahkan beberapa perubahan status tanpa mengulang skenario gagal.":
             coder "Kita tambahkan beberapa perubahan status tanpa mengulang skenario gagal."
             designer "Tapi kalau nggak dites ulang, masih ada risikonya."
             "Luuk menambah tampilan status, tetapi beberapa skenario gagal belum sempat diperiksa."
-            $ website_progress = min(100, website_progress + td_progress(4))
+            $ td_set_website_progress(min(100, website_progress + td_progress(4)))
             $ poin_bad += 2
             $ risiko_demo += 2
-            $ stress_level = min(100, stress_level + 6)
+            $ td_set_stress_level(min(100, stress_level + 6))
 
     jump ch6_scene_05
 
@@ -1537,7 +1537,7 @@ label ch6_scene_05:
     "Dulu ia bisa mengatakan bahwa masih banyak waktu. Sekarang ia tidak lagi yakin kalimat itu cukup."
 
     # Stress naik karena deadline semakin dekat.
-    $ stress_level = min(100, stress_level + 4)
+    $ td_set_stress_level(min(100, stress_level + 4))
 
     designer "Lo lagi mikir apa?"
 
@@ -1629,133 +1629,87 @@ label ch6_scene_05:
     # --------------------------------------------------------
     # MENU 14 — DIALOG BIASA
     # --------------------------------------------------------
-
     menu:
 
         "Animasi bisa nunggu, tombol booking jangan.":
-
             coder "Animasi bisa nunggu, tombol booking jangan."
-
             designer "Iya, iya."
-
             coder "Kalau tombol gagal, animasinya jadi hiburan doang."
-
             designer "Gue ngerti."
 
 
         "Kalau fitur wajib udah stabil, baru kita poles lagi.":
-
             coder "Kalau fitur wajib udah stabil, baru kita poles lagi."
-
             designer "Setuju."
-
             coder "Jadi bukan nggak boleh bagus, tapi urutannya jelas."
-
             designer "Nah, itu."
 
 
         "Gue mulai rindu waktu kita cuma debat ukuran tombol.":
-
             coder "Gue mulai rindu waktu kita cuma debat ukuran tombol."
-
             designer "Dua pixel?"
-
             coder "Jangan diingetin."
-
             designer "Itu masa-masa indah."
-
             coder "Sekarang debatnya data yang nggak mau pindah halaman."
-
             designer "Lebih menyeramkan."
 
 
     # --------------------------------------------------------
     # PENUTUP CHAPTER 6
     # --------------------------------------------------------
-
     "Sebelum pulang, Jane menunjukkan jadwal dua minggu ke depan."
 
     designer "Besok kita mulai tes alur utama lagi."
-
     coder "Oke."
-
     designer "Terus kita lihat langkah buat bahan koleksi."
-
     coder "Iya. Jangan sampai cuma nunggu jawaban yang sama."
-
     designer "Sip."
 
     "Jane menutup laptop, tetapi masih memperhatikan Luuk yang sedang memeriksa daftar kerja."
 
     designer "Luuk."
-
     coder "Apa?"
-
     designer "Kalau ada bagian yang berat, bilang aja. Jangan diam terus."
-
     coder "Iya."
-
     designer "Kita ngerjainnya berdua."
-
     coder "Gue tahu."
-
     designer "Oke."
 
     "Luuk akhirnya menutup laptopnya."
-
     "Mereka tidak bertengkar, dan tidak ada janji bahwa semuanya pasti akan baik-baik saja."
-
     "Yang ada hanyalah kesepakatan untuk kembali bekerja besok, dengan daftar tugas yang semakin jelas dan waktu yang semakin sedikit."
 
 
     # --------------------------------------------------------
     # MENU 15 — DIALOG BIASA PENUTUP
     # --------------------------------------------------------
-
     menu:
 
         "Besok kita mulai dari tes booking yang paling penting.":
-
             coder "Besok kita mulai dari tes booking yang paling penting."
-
             designer "Oke. Gue siapin skenario pengunjungnya."
-
             coder "Gue siapin kodenya."
-
             designer "Sip."
 
 
         "Besok kita rapihin prioritas dan cek bahan koleksi lagi.":
-
             coder "Besok kita rapihin prioritas dan cek bahan koleksi lagi."
-
             designer "Oke. Jangan sampai bagian itu terlupakan."
-
             coder "Iya. Kita tetap lanjut yang bisa dikerjain."
-
             designer "Siap."
-
 
     # --------------------------------------------------------
     # PENUTUP SEMUA PILIHAN
     # --------------------------------------------------------
-
     "Mereka meninggalkan area kampus ketika hari mulai sore."
-
     "Museum Arunika sudah memiliki banyak halaman dan beberapa fungsi yang bisa diuji, tetapi belum menjadi sistem yang sepenuhnya siap."
-
     "Sambungan antara booking, data pesanan, admin, dan pembayaran simulasi masih perlu diperiksa dan diselesaikan sesuai pekerjaan yang dipilih."
-
     "Konten koleksi yang ditunggu dari Adrian belum juga tersedia."
-
     "Luuk dan Jane tetap bekerja sama, tetapi kini sadar bahwa dua minggu terakhir akan menentukan apakah website mereka benar-benar dapat dipresentasikan."
-
     "15 DAYS LEFT."
 
     $ hud_visible = False
-
     scene black with fade
-
     centered "{size=50}CHAPTER 06 COMPLETE{/size}\n{size=36}15 DAYS LEFT{/size}\n{size=28}The Parts Between."
 
     jump chapter_7

@@ -470,7 +470,7 @@ label ch3_scene_01:
 
     "Masih 68 hari tersisa."
 
-    $ website_progress = min(100, website_progress + td_progress(2))
+    $ td_set_website_progress(min(100, website_progress + td_progress(2)))
 
     jump ch3_scene_02
 
@@ -740,7 +740,7 @@ label ch3_scene_02:
     "Halaman belum memberikan peringatan yang jelas."
 
     # Luuk mulai tertekan karena menemukan masalah pada form.
-    $ stress_level = min(100, stress_level + 3)
+    $ td_set_stress_level(min(100, stress_level + 3))
 
     designer "Oh."
 
@@ -936,7 +936,7 @@ label ch3_scene_02:
         "Perhitungan total harga kini bekerja, tetapi validasi data dan konfirmasi pemesanan masih perlu diperbaiki."
 
         # Progres website bertambah 4.
-        $ website_progress = min(100, website_progress + td_progress(4))
+        $ td_set_website_progress(min(100, website_progress + td_progress(4)))
 
     else:
 
@@ -947,7 +947,7 @@ label ch3_scene_02:
         "Alur booking juga masih menunggu pengujian lebih lanjut."
 
         # Progres website bertambah 3.
-        $ website_progress = min(100, website_progress + td_progress(3))
+        $ td_set_website_progress(min(100, website_progress + td_progress(3)))
 
 
     designer "Lumayan hari ini."
@@ -1065,7 +1065,7 @@ label ch3_scene_03:
 
     "Adrian (grup): Belum."
     # Stress Luuk bertambah karena Adrian masih belum memberikan bahan setelah beberapa minggu.
-    $ stress_level = min(100, stress_level + 4)
+    $ td_set_stress_level(min(100, stress_level + 4))
 
     designer "..."
 
@@ -1436,7 +1436,7 @@ label ch3_scene_03:
 
     "Masih 64 hari tersisa."
 
-    $ website_progress = min(100, website_progress + td_progress(1))
+    $ td_set_website_progress(min(100, website_progress + td_progress(1)))
 
     jump ch3_scene_04
 
@@ -1720,12 +1720,12 @@ label ch3_scene_04:
 
             "Validasi dasar mulai bekerja."
 
-            $ stress_level = max(0, stress_level - 2)
+            $ td_set_stress_level(max(0, stress_level - 2))
 
             "Namun, koneksi database, alur pembayaran, dan halaman admin masih belum selesai."
 
             # Progress bertambah 4.
-            $ website_progress = min(100, website_progress + td_progress(4))
+            $ td_set_website_progress(min(100, website_progress + td_progress(4)))
 
 
         "Bikin kerangka pembayaran simulasi dulu.":
@@ -1773,12 +1773,12 @@ label ch3_scene_04:
             designer "Oke. Nanti kita sambungin."
 
             "Kerangka pembayaran simulasi sudah terlihat."
-            $ stress_level = max(0, stress_level - 2)
+            $ td_set_stress_level(max(0, stress_level - 2))
 
             "Namun, validasi pemesanan, database, dan hubungan antarhalaman masih perlu dibuat."
 
             # Progress bertambah 3.
-            $ website_progress = min(100, website_progress + td_progress(3))
+            $ td_set_website_progress(min(100, website_progress + td_progress(3)))
 
 
     # ========================================================
@@ -2378,114 +2378,69 @@ label ch3_scene_05:
     # ========================================================
     # LANJUTAN SCENE 05
     # ========================================================
-
     "Keduanya membuka Marvel Rivals."
-
     "Beberapa menit kemudian, mereka sudah berada di dalam pertandingan."
 
     designer "Luuk, belakang!"
-
     coder "Gue lihat!"
-
     designer "Jangan maju sendiri!"
-
     coder "GUE NGGAK MAJU SENDIRI!"
-
     designer "Terus itu siapa?"
-
     coder "..."
-
     designer "Luuk?"
-
     coder "Oke, tadi gue maju sendiri."
-
     designer "Nah!"
 
     "Pertandingan berlangsung cukup ramai."
-
     "Sesekali mereka tertawa, berteriak, dan menyalahkan situasi yang sebenarnya bisa mereka hindari."
-
     "Beberapa waktu kemudian, pertandingan selesai."
 
     coder "Akhirnya."
-
     designer "Lumayan."
-
     coder "Iya."
-
     designer "Satu lagi?"
-
     coder "..."
-
     designer "Kenapa diem?"
-
     coder "Gue lagi mengingat percakapan sebelumnya."
-
     designer "Oh."
-
     coder "Katanya satu."
-
     designer "Iya."
-
     coder "Terus?"
-
     designer "Yang tadi udah selesai."
-
     coder "Ya emang."
-
     designer "Berarti bisa mulai satu yang baru."
-
     coder "Itu bukan cara kerja janji."
-
     designer "Bercanda, bercanda."
 
     "Jane tertawa."
-
     "Akhirnya mereka memutuskan berhenti bermain."
-    $ stress_level = max(0, stress_level - 5)
+
+    $ td_set_stress_level(max(0, stress_level - 5))
 
     "Luuk menutup game, sementara Jane kembali melihat catatan pekerjaannya."
 
     designer "Eh, besok lo sibuk?"
-
     coder "Ada kelas."
-
     designer "Gue juga."
-
     coder "Kenapa?"
-
     designer "Nggak. Gue mau nyusun jadwal buat lanjut museum minggu depan."
-
     coder "Oh, boleh."
-
     designer "Kita kerjain beberapa bagian lagi."
-
     coder "Iya."
-
     designer "Yang penting ada kemajuan terus."
-
     coder "Setuju."
 
     "Jane melihat tanggal pada kalender."
 
     designer "Eh, berarti sekarang sisa berapa hari, ya?"
-
     coder "Sekitar enam puluh."
-
     designer "Oh, dua bulan lagi."
-
     coder "Iya."
-
     designer "Masih lumayan."
-
     coder "Hmm."
-
     designer "Kenapa?"
-
     coder "Nggak. Lagi mikir bagian admin."
-
     designer "Oh, nanti kita bikin."
-
     coder "Iya."
 
 
@@ -2493,94 +2448,58 @@ label ch3_scene_05:
     # MENU 15 — RENCANA PEKERJAAN SELANJUTNYA
     # Dua opsi, hanya dialog.
     # ========================================================
-
     menu:
 
         "Minggu depan kita lanjut bagian yang belum selesai.":
-
             coder "Minggu depan kita lanjut bagian yang belum selesai."
-
             designer "Oke."
-
             coder "Admin, database, sama booking."
-
             designer "Iya. Gue juga lanjutin desainnya."
-
             coder "Sip."
-
             designer "Pelan-pelan, yang penting jadi."
 
 
         "Kita harus mulai nyicil lebih rutin.":
-
             coder "Kita harus mulai nyicil lebih rutin."
-
             designer "Boleh. Mau jadwal tetap?"
-
             coder "Nggak harus tiap hari, tapi lebih teratur."
-
             designer "Oke. Nanti gue lihat jadwal kuliah dulu."
-
             coder "Iya."
-
             designer "Kalau sempat, gue ke kontrakan lagi."
 
 
     # ========================================================
     # PENUTUP SCENE 05
     # ========================================================
-
     "Tidak lama kemudian, keduanya mengakhiri voice call."
-
     "Luuk kembali membuka folder Museum Arunika."
-
     "Ia melihat halaman utama, kode booking, serta beberapa file yang baru diperbarui."
-
     "Website itu memang sudah jauh berbeda dibandingkan hari pertama mereka memulainya."
-
     "Sekarang halaman beranda sudah memiliki struktur."
-
     "Desain booking mulai menyatu dengan kode."
-
     "Galeri sudah mempunyai kerangka yang lebih rapi."
-
     "Beberapa bagian form sudah dapat digunakan."
-
     "Namun masih ada hal-hal penting yang belum selesai."
-
     "Database belum terhubung sepenuhnya."
-
     "Halaman admin masih memerlukan pekerjaan."
-
     "Alur pemesanan dan pembayaran simulasi belum menjadi satu sistem yang utuh."
-
     "Konten koleksi dari Adrian belum tersedia."
-
     "Dan masih ada sejumlah masalah kecil yang hanya akan terlihat ketika website diuji."
-
     "Luuk menatap layar beberapa saat."
 
     coder "Masih ada yang harus dikerjain."
 
     "Ia menutup laptop."
-
     "Di tempat lain, Jane juga sedang membereskan pekerjaannya."
-
     "Ia merasa cukup puas melihat desain Museum Arunika yang perlahan menjadi lebih jelas."
-
     "Bagi keduanya, proyek ini memang belum selesai."
-
     "Tetapi mereka merasa masih mempunyai waktu yang cukup untuk menyelesaikannya."
-
     "Hari-hari berikutnya akan dipenuhi tugas lain, perbaikan kecil, percakapan panjang, dan pekerjaan yang terus bertambah."
-
     "Tidak semuanya terasa penting pada saat itu."
-
     "Namun, banyak hal kecil yang ditunda akan tetap menunggu sampai seseorang mengerjakannya."
-
     "60 DAYS LEFT."
 
-    $ website_progress = min(100, website_progress + td_progress(1))
+    $ td_set_website_progress(min(100, website_progress + td_progress(1)))
     $ hud_visible = False
 
     scene black with fade

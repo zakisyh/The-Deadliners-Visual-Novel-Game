@@ -293,7 +293,11 @@ label ch1_scene_04:
     pause 0.6
     hide anomaly
 
-    $ website_progress = min(100, website_progress + td_progress(10))           
+    # Gameplay guide: only once in this playthrough.
+    if not td_gameplay_guide_seen:
+        call screen td_gameplay_guide
+        $ td_gameplay_guide_seen = True
+    $ td_set_website_progress(min(100, website_progress + td_progress(10)), "Rencana proyek siap")
 
     "Tinggal Luuk dan Jane di tempat duduk itu."
 

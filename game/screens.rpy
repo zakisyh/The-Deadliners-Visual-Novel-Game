@@ -290,62 +290,163 @@ style quick_button_text:
 ## This screen is included in the main and game menus, and provides navigation
 ## to other menus, and to start the game.
 
+
+# ============================================================
+# THE DEADLINERS
+# GAME MENU NAVIGATION - LATE NIGHT
+# ============================================================
+
 screen navigation():
 
+    # Sidebar identity.
+    text "THE DEADLINERS":
+        style "td_sidebar_brand"
+        xpos 75
+        ypos 205
+
+    # Subtle separator.
+    add Solid("#9DBBD13D"):
+        xpos 75
+        ypos 245
+        xysize (300, 2)
+
+    # Navigation buttons.
     vbox:
+
         style_prefix "navigation"
 
-        xpos gui.navigation_xpos
+        xpos 75
         yalign 0.5
-
-        spacing gui.navigation_spacing
+        spacing 4
 
         if main_menu:
 
-            textbutton _("Start") action Start()
+            textbutton _("START") action Start():
+                at td_menu_hover
 
         else:
 
-            textbutton _("History") action ShowMenu("history")
+            textbutton _("HISTORY") action ShowMenu("history"):
+                at td_menu_hover
 
-            textbutton _("Save") action ShowMenu("save")
+            textbutton _("SAVE") action ShowMenu("save"):
+                at td_menu_hover
 
-        textbutton _("Load") action ShowMenu("load")
+        textbutton _("LOAD") action ShowMenu("load"):
+            at td_menu_hover
 
-        textbutton _("Settings") action ShowMenu("preferences")
+        textbutton _("SETTINGS") action ShowMenu("preferences"):
+            at td_menu_hover
 
         if _in_replay:
 
-            textbutton _("End Replay") action EndReplay(confirm=True)
+            textbutton _("END REPLAY") action EndReplay(confirm=True):
+                at td_menu_hover
 
         elif not main_menu:
 
-            textbutton _("Main Menu") action MainMenu()
+            textbutton _("MAIN MENU") action MainMenu():
+                at td_menu_hover
 
-        textbutton _("About") action ShowMenu("about")
+        textbutton _("ABOUT") action ShowMenu("about"):
+            at td_menu_hover
 
         if renpy.variant("pc") or (renpy.variant("web") and not renpy.variant("mobile")):
 
-            ## Help isn't necessary or relevant to mobile devices.
-            textbutton _("Keybinds") action ShowMenu("help")
+            textbutton _("KEYBINDS") action ShowMenu("help"):
+                at td_menu_hover
 
         if renpy.variant("pc"):
 
-            ## The quit button is banned on iOS and unnecessary on Android and
-            ## Web.
-            textbutton _("Quit") action Quit(confirm=not main_menu)
+            textbutton _("QUIT") action Quit(confirm=not main_menu):
+                at td_menu_hover
+
+    # Automatically follows options.rpy.
+    text ("VERSION " + config.version):
+
+        style "td_sidebar_version"
+
+        xpos 75
+        ypos 1020
 
 
-style navigation_button is gui_button
-style navigation_button_text is gui_button_text
+# ============================================================
+# SIDEBAR IDENTITY
+# ============================================================
+style td_sidebar_brand is gui_text:
 
-style navigation_button:
-    size_group "navigation"
-    properties gui.button_properties("navigation_button")
+    font gui.interface_text_font
 
-style navigation_button_text:
-    properties gui.text_properties("navigation_button")
+    size 20
+    bold True
+    kerning 2
 
+    color "#9DBBD1"
+
+    outlines []
+
+
+style td_sidebar_version is gui_text:
+
+    font gui.interface_text_font
+
+    size 18
+    kerning 3
+
+    color "#A3ADB9"
+
+    outlines []
+
+
+# ============================================================
+# NAVIGATION BUTTON
+# ============================================================
+style navigation_button is td_menu_button:
+
+    xsize 335
+    ysize 62
+
+    padding (24, 0, 12, 0)
+
+    background None
+
+    idle_background None
+
+    hover_background Frame(
+        "gui/td_menu_hover.png", 12, 0
+    )
+
+    selected_background Frame(
+        "gui/td_menu_hover.png", 12, 0
+    )
+
+    selected_hover_background Frame(
+        "gui/td_menu_hover.png", 12, 0
+    )
+
+    insensitive_background None
+
+
+# ============================================================
+# NAVIGATION BUTTON TEXT
+# ============================================================
+style navigation_button_text is td_menu_button_text:
+
+    size 27
+    kerning 2
+
+    color "#A3ADB9"
+
+    idle_color "#A3ADB9"
+    hover_color "#FFFFFF"
+
+    selected_color "#FFFFFF"
+    selected_idle_color "#FFFFFF"
+    selected_hover_color "#FFFFFF"
+
+    insensitive_color "#616B77"
+
+    outlines []
 
 ## Main Menu screen ############################################################
 ##
@@ -619,12 +720,13 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
     # --------------------------------------------------------
     # RETURN BUTTON
     # --------------------------------------------------------
-    textbutton _("Return"):
+    textbutton _("BACK"):
 
         style "return_button"
 
-        action Return()
+        at td_menu_hover
 
+        action Return()
 
     # --------------------------------------------------------
     # PAGE TITLE
@@ -689,10 +791,10 @@ style game_menu_label_text:
     outlines []
 
 style return_button:
-    xpos gui.navigation_xpos
-    yalign 1.0
-    yoffset -45
 
+    xpos 75
+    yalign 1.0
+    yoffset -85
 
 ## About screen ################################################################
 ##

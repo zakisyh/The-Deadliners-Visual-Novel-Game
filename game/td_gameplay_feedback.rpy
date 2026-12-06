@@ -159,10 +159,10 @@ screen td_guide_row(number, heading, body, accent):
 
 transform td_stat_notice_motion:
     alpha 0.0
-    xoffset 14
-    ease 0.20 alpha 1.0 xoffset 0
-    pause 2.55
-    ease 0.35 alpha 0.0 xoffset 8
+    xoffset 20
+    ease 0.30 alpha 1.0 xoffset 0
+    pause 3.8
+    ease 0.40 alpha 0.0 xoffset 10
 
 screen td_website_notice(delta, total, serial, note=None):
     zorder 110
@@ -171,7 +171,7 @@ screen td_website_notice(delta, total, serial, note=None):
     if hud_visible and not main_menu:
         use td_stat_notice_card("WEBSITE", delta, total, note or ("Proyek berkembang" if delta > 0 else "Progress berkurang"), 270, serial, delta > 0)
 
-    timer 3.15 action Hide("td_website_notice") id ("td_website_timer_%d" % serial)
+    timer 4.6 action Hide("td_website_notice") id ("td_website_timer_%d" % serial)
 
 screen td_stress_notice(delta, total, serial):
     zorder 110
@@ -180,7 +180,7 @@ screen td_stress_notice(delta, total, serial):
     if hud_visible and not main_menu:
         use td_stat_notice_card("STRESS", delta, total, "Tekanan berkurang" if delta < 0 else "Tekanan bertambah", 360, serial, delta < 0)
 
-    timer 3.15 action Hide("td_stress_notice") id ("td_stress_timer_%d" % serial)
+    timer 4.6 action Hide("td_stress_notice") id ("td_stress_timer_%d" % serial)
 
 screen td_stat_notice_card(heading, delta, total, note, top, serial, positive):
     $ accent = "#91C3AD" if positive else "#E0A08F"
@@ -189,30 +189,32 @@ screen td_stat_notice_card(heading, delta, total, note, top, serial, positive):
         id ("td_stat_card_%d" % serial)
         xalign 0.985
         ypos top
-        xsize 315
-        padding (14, 10, 14, 10)
+        xsize 380
+        padding (18, 14, 18, 14)
         background Solid("#111820F2")
         at td_stat_notice_motion
 
         hbox:
-            spacing 11
-            add Solid(accent) xysize (3, 48)
+            spacing 14
+            add Solid(accent) xysize (4, 58)
 
             vbox:
-                spacing 4
-                xsize 270
+                spacing 6
+                xsize 320
 
                 fixed:
-                    xysize (270, 26)
+                    xysize (320, 30)
+
                     text heading:
                         style "td_guide_text"
-                        size 15
+                        size 17
                         bold True
                         color "#BFC9D4"
                         yalign 0.5
+
                     text ("%+d%%" % delta):
                         style "td_guide_text"
-                        size 23
+                        size 28
                         bold True
                         color accent
                         xalign 1.0
@@ -221,5 +223,5 @@ screen td_stat_notice_card(heading, delta, total, note, top, serial, positive):
                 text note:
                     style "td_guide_text"
                     color "#E3E9EF"
-                    size 17
-                    xmaximum 270
+                    size 20
+                    xmaximum 320

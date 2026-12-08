@@ -28,6 +28,12 @@ label ch1_scene_01:
     "Tempatnya di area duduk dekat perpustakaan kampus."
     "Ketika Luuk sampai, Jane sudah lebih dulu berada di sana."
 
+    # Gameplay guide: only once in this playthrough.
+    if not td_gameplay_guide_seen:
+        call screen td_gameplay_guide
+        $ td_gameplay_guide_seen = True
+    $ td_set_website_progress(min(100, website_progress + td_progress(10)), "Rencana proyek siap")
+
     show designer at posisi_kanan_2
     show coder at enter_left
     pause 0.6
@@ -292,12 +298,6 @@ label ch1_scene_04:
     show designer at move_right
     pause 0.6
     hide anomaly
-
-    # Gameplay guide: only once in this playthrough.
-    if not td_gameplay_guide_seen:
-        call screen td_gameplay_guide
-        $ td_gameplay_guide_seen = True
-    $ td_set_website_progress(min(100, website_progress + td_progress(10)), "Rencana proyek siap")
 
     "Tinggal Luuk dan Jane di tempat duduk itu."
 

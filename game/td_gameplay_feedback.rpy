@@ -95,7 +95,7 @@ screen td_gameplay_guide():
 
             add Solid("#9DBBD1") xysize (46, 3)
 
-            text "Every decision matters.":
+            text "Your choices shape the journey.":
                 style "td_guide_text"
                 size 45
                 bold True
@@ -109,7 +109,7 @@ screen td_gameplay_guide():
             add Solid("#303D4A") xysize (840, 1)
 
             use td_guide_row("01", "DAYS LEFT", "Waktu yang tersisa sebelum presentasi akhir. Waktu terus berjalan seiring cerita.", "#9DBBD1")
-            use td_guide_row("02", "WEBSITE PROGRESS", "Perkembangan proyek, dari perencanaan hingga website siap dipresentasikan.", "#9DBBD1")
+            use td_guide_row("02", "WEBSITE PROGRESS", "Perkembangan pengerjaan fitur dan persiapan demo. Progress 100% tidak menjamin semua konten lengkap atau website stabil.", "#9DBBD1")
             use td_guide_row("03", "STRESS", "Tekanan yang dialami Luuk. Stress tinggi dapat mengurangi efektivitas pengerjaan proyek.", "#CB806E")
 
             add Solid("#303D4A") xysize (840, 1)

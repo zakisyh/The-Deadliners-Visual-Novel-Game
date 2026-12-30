@@ -11,9 +11,10 @@ label chapter_9:
     jump ch9_scene_01
 
 label ch9_scene_01:
-    scene black with dissolve
+    scene expression "images/bg/td_kontrakan_pagi.webp" with dissolve
     $ hud_visible = True
-    show coder at char_center
+    show coder prtr_home at prtr_stage(0.50)
+    with Dissolve(0.25)
     "Pagi hari. Luuk terbangun beberapa jam sebelum jadwal presentasi online."
     "Untuk pertama kalinya sejak proyek Museum Arunika dimulai, angka pada kalender tidak lagi menyisakan hari."
     "Ia membuka laptop di kamar kosnya. Notifikasi dari Jane muncul."
@@ -26,12 +27,16 @@ label ch9_scene_01:
     "Jane (chat): Bagus."
     "Luuk memasang headset dan membuka versi terakhir Museum Arunika."
     if keputusan_build_ch8 == "bekukan":
-        "Ia mengambil versi yang telah disimpan dan diuji bersama Jane pada hari sebelumnya."
-        coder "Yang ini. Jangan salah folder."
+        "Ia membuka salinan kerja dari versi yang telah disimpan dan diuji bersama Jane pada hari sebelumnya. Versi yang dibekukan tetap tersimpan tanpa perubahan sebagai cadangan."
+        coder "Yang ini salinan kerja. Cadangannya jangan sampai ketimpa."
     else:
         "Ia memeriksa versi dengan tambalan terakhir, lalu memastikan salinan cadangan lama masih dapat dibuka."
         coder "Oke. Yang baru sama cadangan, dua-duanya ada."
     "Jane bergabung dalam panggilan suara untuk pemeriksaan akhir. Mereka tetap berada di kamar kos masing-masing."
+    show coder prtr_home at prtr_stage(0.30)
+    show prtr_voice_panel
+    show designer prtr_home at prtr_camera(1360, 755, 0.50)
+    with Dissolve(0.25)
     designer "Suara gue masuk?"
     coder "Masuk."
     designer "Layar nanti lo yang share, ya."
@@ -64,9 +69,9 @@ label ch9_scene_01:
     jump ch9_scene_02
 
 label ch9_scene_02:
-    scene black with dissolve
-    show coder at char_center
-    "Mereka memanfaatkan sisa waktu sebelum jadwal meeting untuk menuntaskan versi demonstrasi."
+    show coder prtr_home_holding_laptop at prtr_stage(0.30)
+    with Dissolve(0.15)
+    "Mereka memanfaatkan sisa waktu sebelum jadwal meeting untuk menuntaskan pemeriksaan dan perbaikan terakhir pada salinan kerja versi demonstrasi. Versi cadangan yang sudah disimpan tetap utuh."
     designer "Jangan bikin fitur baru. Yang wajib aja."
     coder "Iya. Kita pakai yang udah dikerjain selama ini."
     if not (form_tiket_dikerjakan_dulu or uji_booking_dulu or fokus_pengerjaan_ch4 == "form_booking" or fokus_utama_ch5 == "booking" or prioritas_integrasi_ch7 == "booking"):
@@ -91,7 +96,7 @@ label ch9_scene_02:
     coder "Iya. Jangan bilang koleksi final."
     "Perbaikan tersebut menambah bagian yang dapat didemonstrasikan, tetapi belum menjamin seluruh jalur stabil."
     $ td_set_website_progress(min(100, website_progress + td_progress(8)))
-    "Mereka mengulang tes pada versi yang akan dibawa ke meeting."
+    "Mereka mengulang tes pada salinan kerja yang telah diperbaiki untuk menentukan jalur yang siap didemonstrasikan. Versi cadangan tetap tersedia jika diperlukan."
     if risiko_demo <= 2:
         "Alur booking, ringkasan, daftar pesanan uji, serta konfirmasi simulasi dapat diulang dengan hasil yang sesuai pada skenario yang disiapkan."
         $ website_stabil = True
@@ -117,41 +122,73 @@ label ch9_scene_03:
     scene black with fade
     "Luuk memasuki ruang meeting online dari kamar kosnya."
     "Jane sudah berada di daftar peserta. Dosen bergabung tidak lama kemudian."
-    show coder at posisi_kiri_2
-    show designer at posisi_kanan_2
+    scene prtr_meeting_bg
+    show coder prtr_formal at prtr_camera(232, 758, 0.65)
+    show designer prtr_formal at prtr_camera(627, 758, 0.65)
+    show dosen prtr_formal_greeting at prtr_camera(1022, 758, 0.65)
+    with Dissolve(0.35)
     "Tampilan meeting memperlihatkan dua kamera dari kamar yang berbeda."
     designer "Pagi, Pak."
     coder "Selamat pagi, Pak."
+    show dosen prtr_formal_evaluating at prtr_camera(1022, 758, 0.65)
+    with Dissolve(0.12)
     dosen "Selamat pagi. Kelompok Museum Arunika, ya?"
     coder "Betul, Pak."
+    show dosen prtr_formal_evaluating at prtr_camera(1022, 758, 0.65)
+    with Dissolve(0.12)
     dosen "Anggota kelompoknya tiga orang?"
     if adrian_hadir:
         "Nama Adrian muncul pada daftar peserta. Ia masuk ke meeting dari kamarnya sendiri."
+        show anomaly prtr_formal at prtr_camera(1417, 758, 0.65)
+        show prtr_meeting_adrian_name
+        with Dissolve(0.3)
+        show anomaly prtr_formal_adjusting_cuff at prtr_camera(1417, 758, 0.65)
+        with Dissolve(0.12)
         anomaly "Selamat pagi, Pak. Maaf, baru masuk."
+        show dosen prtr_formal_greeting at prtr_camera(1022, 758, 0.65)
+        with Dissolve(0.12)
         dosen "Baik. Semua sudah hadir. Kita bisa mulai."
         "Jane melirik daftar peserta sebelum memulai penjelasan."
         jump ch9_scene_04
     else:
         "Daftar peserta tetap hanya berisi Luuk, Jane, dan dosen."
+        show designer prtr_formal_holding_portfolio at prtr_camera(627, 758, 0.65)
+        with Dissolve(0.12)
         designer "Betul, Pak. Adrian belum masuk."
         dosen "Kalian sudah menghubunginya?"
         designer "Sudah, Pak. Kami sudah mengingatkan jadwal presentasi melalui grup."
         "Dosen memberikan waktu beberapa menit. Tidak ada nama baru yang muncul."
+        show dosen prtr_formal_reading_notes at prtr_camera(1022, 758, 0.65)
+        with Dissolve(0.12)
         dosen "Bagaimana kontribusi anggota yang tidak hadir ini?"
         if hasil_ending == "secret":
+            show designer prtr_formal_presenting at prtr_camera(627, 758, 0.65)
+            with Dissolve(0.12)
             designer "Izin, Pak. Kami punya dokumentasi pembagian tugas dan hasil pekerjaan yang dapat kami tunjukkan."
             coder "Kami juga sudah menyiapkan website yang bisa didemonstrasikan, Pak."
             jump ch9_secret_review
         else:
+            show coder prtr_formal_arms_crossed at prtr_camera(232, 758, 0.65)
+            with Dissolve(0.12)
             coder "Bagian konten koleksi belum kami terima, Pak."
             designer "Kami siap menjelaskan bagian yang kami kerjakan."
             dosen "Saya mengerti. Namun ketentuan presentasi kelompok ini mewajibkan kehadiran seluruh anggota."
+            if jumlah_bukti_rahasia >= 3 and not website_stabil:
+                "Jane melirik folder dokumentasi. Catatan kontribusi mereka cukup lengkap, tetapi beberapa hasil uji website terakhir masih belum konsisten."
+                "Ia ragu meminta pengecualian untuk presentasi sebagai duo tanpa demonstrasi yang meyakinkan. Ia memilih hanya meminta izin untuk menunjukkan bagian pekerjaan yang sudah siap."
+            show designer prtr_formal_presenting at prtr_camera(627, 758, 0.65)
+            with Dissolve(0.12)
             designer "Apakah kami boleh tetap menunjukkan hasilnya, Pak?"
+            show dosen prtr_formal_evaluating at prtr_camera(1022, 758, 0.65)
+            with Dissolve(0.12)
             dosen "Presentasi kelompok tidak dapat saya lanjutkan hari ini. Saya tetap akan mempertimbangkan pekerjaan individu yang sudah dikumpulkan sesuai ketentuan penilaian."
             "Luuk membuka mulut, tetapi tidak langsung menemukan jawaban."
+            show coder prtr_formal at prtr_camera(232, 758, 0.65)
+            with Dissolve(0.12)
             coder "Baik, Pak."
             designer "Baik, Pak. Terima kasih."
             "Mereka menutup meeting tanpa kesempatan mendemonstrasikan website."
+            scene black with Dissolve(0.3)
             jump ch9_scene_05
 
 label ch9_secret_review:
@@ -166,29 +203,47 @@ label ch9_secret_review:
         coder "Ini rekap berkas per anggota berdasarkan folder dan tanggal pemeriksaan."
     if laporan_uji_ch6:
         coder "Ini laporan pengujian dengan tangkapan layar dan penanggung jawab fitur."
+    show dosen prtr_formal_reading_notes at prtr_camera(1022, 758, 0.65)
+    with Dissolve(0.12)
     dosen "Baik. Saya akan memeriksa dokumentasi ini."
     "Beberapa saat berlalu. Luuk dan Jane menunggu tanpa menyela."
     dosen "Dari dokumen yang kalian tunjukkan, pekerjaan kalian dapat dipisahkan dari kontribusi anggota yang tidak hadir."
+    show dosen prtr_formal_evaluating at prtr_camera(1022, 758, 0.65)
+    with Dissolve(0.12)
     dosen "Saya beri kesempatan kalian berdua mendemonstrasikan pekerjaan sebagai duo. Penilaiannya akan saya pisahkan."
+    show designer prtr_formal at prtr_camera(627, 758, 0.65)
+    with Dissolve(0.12)
     designer "Terima kasih, Pak."
     coder "Terima kasih, Pak."
     jump ch9_scene_04
 
 label ch9_scene_04:
     "Jane memulai penjelasan dan Luuk membagikan layar laptopnya."
+    show designer prtr_formal_presenting at prtr_camera(627, 758, 0.65)
+    with Dissolve(0.12)
     designer "Museum Arunika dirancang agar pengunjung dapat melihat informasi museum, membuka galeri, dan mencoba alur pemesanan tiket."
+    show coder prtr_formal_presenting at prtr_camera(232, 758, 0.65)
+    with Dissolve(0.12)
     coder "Untuk transaksi, sistem ini menggunakan simulasi. Tidak ada pembayaran uang sungguhan."
     if keputusan_konten_ch8 == "contoh":
         designer "Konten yang tampil di galeri masih berupa contoh, Pak. Bahan koleksi final belum tersedia."
     else:
         designer "Kami menahan bagian koleksi yang belum mempunyai bahan terverifikasi."
+    show dosen prtr_formal_evaluating at prtr_camera(1022, 758, 0.65)
+    with Dissolve(0.12)
     dosen "Baik. Tolong tunjukkan fungsi pemesanannya."
     if hasil_ending == "bad" and alasan_bad == "progress":
         "Luuk membuka form dan mencoba melanjutkan ke ringkasan pesanan."
         "Bagian yang belum selesai tidak dapat menerima data secara konsisten. Beberapa fungsi masih memakai data contoh atau memerlukan langkah manual."
+        show dosen prtr_formal_reading_notes at prtr_camera(1022, 758, 0.65)
+        with Dissolve(0.12)
         dosen "Apakah seluruh alur pemesanan dan pengelolaan data sudah selesai?"
+        show coder prtr_formal_arms_crossed at prtr_camera(232, 758, 0.65)
+        with Dissolve(0.12)
         coder "Belum, Pak. Ada sambungan yang belum berhasil kami tuntaskan."
         designer "Kami bisa menunjukkan desain dan bagian yang sudah berjalan, tetapi alur lengkapnya belum siap."
+        show dosen prtr_formal_evaluating at prtr_camera(1022, 758, 0.65)
+        with Dissolve(0.12)
         dosen "Baik. Saya catat bahwa fungsi utama belum memenuhi target."
     elif hasil_ending == "bad":
         "Beranda dan form dapat dibuka. Luuk memulai demonstrasi dengan data percobaan."
@@ -202,6 +257,9 @@ label ch9_scene_04:
             designer "Luuk, coba versi cadangan."
         else:
             designer "Coba ulang dari beranda. Kita cek data yang tadi."
+        show coder prtr_formal_arms_crossed at prtr_camera(232, 758, 0.65)
+        show dosen prtr_formal_reading_notes at prtr_camera(1022, 758, 0.65)
+        with Dissolve(0.12)
         coder "Sebentar, Pak. Mohon maaf."
         "Mereka mencoba memulihkan demonstrasi, tetapi waktu presentasi yang diberikan telah habis."
         dosen "Saya melihat sebagian besar pekerjaan sudah dibuat. Namun, fungsi yang diperagakan belum dapat dibuktikan bekerja secara konsisten dalam demonstrasi ini."
@@ -217,38 +275,71 @@ label ch9_scene_04:
         dosen "Baik. Saya bisa melihat fungsi utama serta hubungan desain dengan implementasinya."
         if hasil_ending == "good":
             dosen "Adrian, ada tambahan?"
+            show anomaly prtr_formal_explaining at prtr_camera(1417, 758, 0.65)
+            with Dissolve(0.12)
             anomaly "Untuk bagian konten masih belum lengkap, Pak."
             dosen "Baik. Saya catat keterbatasannya."
         else:
+            show dosen prtr_formal_evaluating at prtr_camera(1022, 758, 0.65)
+            with Dissolve(0.12)
             dosen "Untuk dokumentasi kontribusi, saya akan mempertimbangkannya dalam penilaian individu kalian."
             designer "Baik, Pak."
+        show coder prtr_formal at prtr_camera(232, 758, 0.65)
+        show designer prtr_formal at prtr_camera(627, 758, 0.65)
+        with Dissolve(0.12)
         "Mereka menyelesaikan demonstrasi dan menjawab pertanyaan terakhir berdasarkan pekerjaan yang benar-benar mereka lakukan."
+    show dosen prtr_formal_greeting at prtr_camera(1022, 758, 0.65)
+    with Dissolve(0.12)
     dosen "Terima kasih. Hasil penilaian akan diumumkan setelah pemeriksaan tugas."
+    show coder prtr_formal at prtr_camera(232, 758, 0.65)
+    with Dissolve(0.12)
     coder "Terima kasih, Pak."
+    show designer prtr_formal at prtr_camera(627, 758, 0.65)
+    with Dissolve(0.12)
     designer "Terima kasih, Pak."
     if adrian_hadir:
+        show anomaly prtr_formal at prtr_camera(1417, 758, 0.65)
+        with Dissolve(0.12)
         anomaly "Terima kasih, Pak."
     "Meeting berakhir."
+    scene black with Dissolve(0.3)
     jump ch9_scene_05
 
 label ch9_scene_05:
-    scene black with dissolve
-    show coder at char_center
+    scene expression "images/bg/td_kontrakan_pagi.webp" with dissolve
+    show coder prtr_formal at prtr_stage(0.50)
+    with Dissolve(0.25)
     "Layar meeting tertutup. Luuk masih duduk di depan laptopnya."
     "Panggilan dari Jane masuk beberapa saat kemudian."
+    show coder prtr_formal at prtr_stage(0.30)
+    show prtr_voice_panel
+    show designer prtr_formal at prtr_camera(1360, 755, 0.50)
+    with Dissolve(0.25)
     designer "Woy."
     coder "Woy."
     if hasil_ending == "true":
+        show designer prtr_formal_arms_crossed at prtr_camera(1360, 755, 0.50)
+        with Dissolve(0.12)
         designer "Gue masih nggak percaya kita nggak bisa presentasi."
+        show coder prtr_formal_arms_crossed at prtr_stage(0.30)
+        with Dissolve(0.12)
         coder "Iya. Gue juga."
         designer "Padahal kita udah bawa semuanya."
         coder "Hmm."
     elif hasil_ending == "bad":
+        show designer prtr_formal_arms_crossed at prtr_camera(1360, 755, 0.50)
+        with Dissolve(0.12)
         designer "Tadi berat banget, ya."
+        show coder prtr_formal_arms_crossed at prtr_stage(0.30)
+        with Dissolve(0.12)
         coder "Iya. Gue pengin hasilnya beda."
         designer "Gue juga. Kita tunggu hasilnya dulu."
     else:
+        show designer prtr_formal at prtr_camera(1360, 755, 0.50)
+        with Dissolve(0.12)
         designer "Akhirnya selesai juga."
+        show coder prtr_formal at prtr_stage(0.30)
+        with Dissolve(0.12)
         coder "Iya. Tadi gue sempet tegang pas ditanya."
         designer "Kelihatan. Tapi lo masih bisa jawab."
     menu:
@@ -259,6 +350,10 @@ label ch9_scene_05:
             coder "Makasih udah bareng gue sampai sekarang."
             designer "Sama-sama. Kita emang ngerjainnya bareng."
             
+    hide designer
+    hide prtr_voice_panel
+    show coder prtr_formal at prtr_stage(0.50)
+    with Dissolve(0.25)
     "Untuk pertama kalinya selama tiga bulan terakhir, mereka tidak membuat jadwal pengerjaan baru."
     "Yang tersisa sekarang adalah hasil penilaian."
 

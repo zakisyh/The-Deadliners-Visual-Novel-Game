@@ -22,10 +22,11 @@ label chapter_8:
 # ============================================================
 label ch8_scene_01:
     $ days_left = 3
-    scene black with dissolve
+    scene expression Transform("images/bg ( new )/Bright Midday Campus Study Courtyard-11.png", xysize=(1920, 1080)) with dissolve
     $ hud_visible = True
-    show coder at posisi_kiri_2
-    show designer at posisi_kanan_2
+    show coder prtr_neutral at prtr_stage(0.30)
+    show designer prtr_neutral at prtr_stage(0.70)
+    with Dissolve(0.25)
 
     "Sehari setelah pertemuan terakhir, Luuk dan Jane kembali berkumpul di area kampus."
     "Hari ini mereka tidak berencana menambah fitur. Mereka ingin menguji versi Museum Arunika seolah-olah sedang presentasi."
@@ -42,20 +43,31 @@ label ch8_scene_01:
     designer "Galeri juga kebuka."
     coder "Coba booking."
     "Jane masuk ke halaman pemesanan dan mengisi data uji seperti biasa."
+    show designer prtr_surprised at prtr_stage(0.70)
+    with Dissolve(0.12)
     "Namun, saat ia melanjutkan ke ringkasan, salah satu bagian justru menampilkan data contoh lama."
     designer "Eh."
     coder "Kenapa?"
     designer "Ini bukan nama yang tadi gue masukin."
+    show coder prtr_surprised at prtr_stage(0.30)
+    with Dissolve(0.12)
     coder "Hah?"
     "Luuk mendekat untuk membaca layar."
     designer "Tadi gue isi nama yang beda."
     coder "Coba balik dulu."
     "Jane kembali ke form, lalu mengulangi langkah yang sama."
     "Hasilnya tidak berubah."
+    show coder prtr_thinking at prtr_stage(0.30)
+    show designer prtr_thinking at prtr_stage(0.70)
+    with Dissolve(0.12)
     coder "Oke, ini aneh."
     designer "Di laptop lo kemarin bisa, kan?"
     coder "Iya. Tapi kita banyak tes pakai data lokal yang udah ada."
     designer "Berarti versi yang dipindah ini belum bawa alur yang sama?"
+    show coder prtr_neutral at prtr_stage(0.30)
+    show designer prtr_neutral at prtr_stage(0.70)
+    show coder prtr_stressed at prtr_stage(0.30)
+    with Dissolve(0.12)
     coder "Kemungkinan ada sambungan atau data uji yang belum ikut. Gue harus periksa."
 
     if prioritas_integrasi_ch7 == "booking":
@@ -87,6 +99,8 @@ label ch8_scene_01:
             designer "Tapi bisa kita pakai buat cari masalahnya."
 
         "Berarti yang kemarin berhasil belum tentu siap didemokan.":
+            show coder prtr_thinking at prtr_stage(0.30)
+            with Dissolve(0.12)
             coder "Berarti yang kemarin berhasil belum tentu siap didemokan."
             designer "Iya. Kita butuh hasil yang bisa diulang di laptop ini juga."
             coder "Oke."
@@ -110,10 +124,14 @@ label ch8_scene_01:
     # MENU 02 — dialog biasa.
     menu:
         "Tulis hasil tesnya, termasuk yang gagal.":
+            show coder prtr_explaining at prtr_stage(0.30)
+            with Dissolve(0.12)
             coder "Tulis hasil tesnya, termasuk yang gagal."
             designer "Iya. Kita perlu bukti buat debugging, bukan sekadar ingatan."
 
         "Jangan bilang semuanya rusak sebelum kita tahu penyebabnya.":
+            show coder prtr_arms_crossed at prtr_stage(0.30)
+            with Dissolve(0.12)
             coder "Jangan bilang semuanya rusak sebelum kita tahu penyebabnya."
             designer "Benar. Yang gagal baru jalur yang kita coba tadi."
             coder "Nah. Kita cek bagian itu dulu."
@@ -122,9 +140,13 @@ label ch8_scene_01:
     "Salah satu sambungan masih mengarah ke lingkungan pengujian di laptop Luuk."
     coder "Nah. Ini salah satu sumber masalahnya."
     designer "Jadi bukan karena data yang gue isi?"
+    show coder prtr_explaining at prtr_stage(0.30)
+    with Dissolve(0.12)
     coder "Bukan. Beberapa bagian masih bergantung sama lingkungan lokal gue."
     designer "Bisa diperbaiki?"
     coder "Bisa dicoba. Tapi kita harus pastikan hasilnya bisa jalan di laptop lain, bukan cuma di sini."
+    show coder prtr_neutral at prtr_stage(0.30)
+    with Dissolve(0.12)
     designer "Oke."
 
     # MENU 03 — dialog biasa.
@@ -134,6 +156,8 @@ label ch8_scene_01:
             designer "Setuju. Jangan sampai pas presentasi harus buka lima halaman manual."
 
         "Gue catat dulu sebelum asal mengubah kode.":
+            show coder prtr_thinking at prtr_stage(0.30)
+            with Dissolve(0.12)
             coder "Gue catat dulu sebelum asal mengubah kode."
             designer "Bagus. Jangan sampai satu perbaikan bikin masalah baru."
 
@@ -151,10 +175,11 @@ label ch8_scene_01:
 # ============================================================
 label ch8_scene_02:
     $ days_left = 3
-    scene black with dissolve
+    scene expression "images/bg/td_kontrakan_malam.webp" with dissolve
     $ hud_visible = True
-    show coder at posisi_kiri_2
-    show designer at posisi_kanan_2
+    show coder prtr_home at prtr_stage(0.30)
+    show designer prtr_neutral at prtr_stage(0.70)
+    with Dissolve(0.25)
 
     "Malam itu, Luuk dan Jane melanjutkan pemeriksaan di kontrakan Luuk."
     "Mereka sudah mencoba beberapa perubahan kecil dan mengulang tes dari awal."
@@ -167,12 +192,18 @@ label ch8_scene_02:
     "Luuk kembali menjalankan website."
     coder "..."
     designer "Gimana?"
+    show designer prtr_thinking at prtr_stage(0.70)
+    with Dissolve(0.12)
     coder "Error lagi."
     designer "Yang tadi?"
     coder "Bukan. Sekarang datanya nggak masuk."
     designer "Lah, bukannya tadi udah bisa?"
+    show coder prtr_home_holding_laptop at prtr_stage(0.30)
+    with Dissolve(0.12)
     coder "Iya, makanya gue juga bingung."
     "Luuk membuka kembali editor kodenya. Ia mengubah beberapa baris, lalu mencoba menjalankan website sekali lagi."
+    show designer prtr_stressed at prtr_stage(0.70)
+    with Dissolve(0.12)
     coder "Anjir..."
     designer "Masih?"
     coder "Iya."
@@ -180,6 +211,8 @@ label ch8_scene_02:
     designer "Coba yang tadi lo ubah dibalikin dulu."
     coder "Udah gue coba."
     designer "Terus?"
+    show coder prtr_home at prtr_stage(0.30)
+    with Dissolve(0.12)
     coder "Ya tetep error."
     "Luuk menyandarkan tubuhnya ke kursi."
     coder "Gue udah nggak ngerti lagi."
@@ -196,6 +229,8 @@ label ch8_scene_02:
     designer "Belum ada kabar lagi."
     coder "Serius?"
     designer "Iya."
+    show coder prtr_home at prtr_shake_left
+    pause 0.32
     coder "Anjir, Jane. Kita dari tadi ngerjain punya kita, masih harus mikirin bagian dia juga."
     designer "Gue tahu."
     coder "Gue nggak ngerti dia ngapain selama ini."
@@ -208,20 +243,31 @@ label ch8_scene_02:
     coder "Gue serius."
     designer "Gue nggak tahu."
     "Luuk kembali menatap layar. Banyak tab masih terbuka, tapi ia bahkan nggak tahu harus mulai dari mana."
+    show designer prtr_sad at prtr_stage(0.70)
+    show coder prtr_home at prtr_stage(0.30)
+    with Dissolve(0.12)
     coder "Gue capek banget, anjir."
     coder "Rasanya dari tadi nggak ada yang selesai."
     designer "Luuk."
     coder "Hm?"
     pause 0.4
+    show designer prtr_neutral at prtr_stage(0.70)
+    with Dissolve(0.12)
     designer "Stay with me."
     "Luuk berhenti mengetik."
     designer "Gue juga capek. Gue juga pengin ini cepet selesai."
     designer "Tapi kita udah sampai sini."
+    show designer prtr_explaining at prtr_stage(0.70)
+    with Dissolve(0.12)
     designer "Kalau lo bingung, bilang ke gue. Jangan malah lo pikirin semuanya sendiri."
     coder "..."
+    show coder prtr_home at prtr_stage(0.30)
+    with Dissolve(0.12)
     coder "Gue takut nggak keburu aja."
     designer "Gue juga."
     designer "Makanya kita kerjain bareng."
+    show designer prtr_neutral at prtr_stage(0.70)
+    with Dissolve(0.12)
     "Jane menggeser laptopnya sedikit mendekati Luuk."
     designer "Coba kasih lihat yang error tadi."
     coder "Yang booking?"
@@ -232,6 +278,8 @@ label ch8_scene_02:
     coder "Bentar, gue siapin."
     "Jane memasukkan data percobaan. Kali ini Luuk memperhatikan langkahnya satu per satu."
     designer "Nah, di sini."
+    show designer prtr_thinking at prtr_stage(0.70)
+    with Dissolve(0.12)
     coder "Oh..."
     designer "Ketemu?"
     coder "Kayaknya gue tahu kenapa."
@@ -239,13 +287,22 @@ label ch8_scene_02:
     coder "Belum tentu bener juga."
     designer "Ya dicoba dulu."
     "Luuk kembali mengetik. Masalah mereka belum selesai, tapi sekarang ia tahu apa yang harus diperiksa."
+    show designer prtr_happy at prtr_stage(0.70)
+    with Dissolve(0.12)
     coder "Thanks, ya."
     designer "Santai."
     designer "Ayo, satu error dulu."
+    show coder prtr_home_relaxed at prtr_stage(0.30)
+    with Dissolve(0.12)
     coder "Satu error."
     designer "Bukan satu match."
     coder "Anjir."
+    show coder prtr_home_relaxed at prtr_stage(0.30)
+    with Dissolve(0.12)
     "Keduanya akhirnya tertawa kecil."
+    show designer prtr_neutral at prtr_stage(0.70)
+    show coder prtr_home at prtr_stage(0.30)
+    with Dissolve(0.12)
 
     $ td_set_stress_level(max(0, stress_level - 3))
 
@@ -265,6 +322,8 @@ label ch8_scene_02:
                 coder "Alur uji lama masih bisa dipakai. Kita perbaiki sumber data dan tujuan halamannya."
                 designer "Berarti hasil sebelumnya nggak dibuang."
             else:
+                show coder prtr_home_holding_laptop at prtr_stage(0.30)
+                with Dissolve(0.12)
                 coder "Karena booking belum lengkap, kita buat rute demo terbatas dengan data uji yang jelas."
                 designer "Jangan klaim sudah ada penyimpanan permanen."
                 coder "Setuju."
@@ -305,6 +364,8 @@ label ch8_scene_02:
 
             "Beberapa sambungan dan tombol berhasil mereka perbaiki, tetapi belum sempat diuji menyeluruh di lingkungan berbeda."
             designer "Fitur yang bisa dibuka memang lebih banyak."
+            show coder prtr_home at prtr_stage(0.30)
+            with Dissolve(0.12)
             coder "Iya. Tapi masih ada risiko alur yang belum kita tes."
             designer "Tulis begitu."
 
@@ -328,6 +389,8 @@ label ch8_scene_02:
             designer "Masih lumayan."
 
         "Kita butuh air minum sebelum tambah bug lagi.":
+            show coder prtr_home_relaxed at prtr_stage(0.30)
+            with Dissolve(0.12)
             coder "Kita butuh air minum sebelum tambah bug lagi."
             designer "Setuju. Dan istirahat sebentar."
             coder "Oke."
@@ -360,6 +423,10 @@ label ch8_scene_02:
         "Gue istirahat dulu. Besok kita lanjut.":
             coder "Gue istirahat dulu. Besok kita lanjut."
             "Jane mengakhiri sesi. Luuk menutup laptop dan beristirahat sebelum kembali bekerja esok hari."
+            show designer prtr_neutral at prtr_travel(0.70, 1.30)
+            show coder prtr_home at prtr_travel(0.30, 0.50)
+            pause 0.6
+            hide designer
             $ td_set_stress_level(max(0, stress_level - 6))
 
         "Kita ulang tes di laptop Jane dan perbaiki satu ketergantungan lokal." if stress_level < 65:
@@ -395,18 +462,23 @@ label ch8_scene_02:
 # ============================================================
 label ch8_scene_03:
     $ days_left = 2
-    scene black with dissolve
+    scene expression Transform("images/bg ( new )/Golden morning library terrace-2.png", xysize=(1920, 1080)) with dissolve
     $ hud_visible = True
-    show coder at posisi_kiri_2
-    show designer at posisi_kanan_2
+    show coder prtr_neutral at prtr_stage(0.30)
+    show designer prtr_neutral at prtr_stage(0.70)
+    with Dissolve(0.25)
 
     "Keesokan harinya, Luuk dan Jane kembali bertemu di kampus."
     "Mereka membawa hasil pengujian terbaru dan daftar konten yang belum diterima."
     designer "Gue cek folder koleksi pagi ini."
     coder "Gimana?"
+    show designer prtr_stressed at prtr_stage(0.70)
+    with Dissolve(0.12)
     designer "Belum ada file baru dari Adrian."
     coder "Oke."
 
+    show designer prtr_neutral at prtr_stage(0.70)
+    with Dissolve(0.12)
     if strategi_konten_ch7 == "tenggat":
         designer "Permintaan terakhir dengan batas waktu itu juga belum menghasilkan kiriman."
         coder "Iya. Kita sudah kasih kesempatan buat jelasin kendalanya."
@@ -414,14 +486,20 @@ label ch8_scene_03:
         designer "Untung galeri demo kemarin udah kita kasih label contoh."
         coder "Iya. Tapi label itu bukan pengganti bahan asli."
 
+    show designer prtr_thinking at prtr_stage(0.70)
+    with Dissolve(0.12)
     "Jane mengirim pesan singkat untuk memastikan keadaannya."
     "Jane (grup): Adrian, sampai pagi ini belum ada bahan koleksi yang masuk. Ada file yang bisa kamu kirim sekarang?"
     "Beberapa saat kemudian, muncul balasan."
     "Adrian (grup): Belum. Masih aku usahain."
     designer "..."
+    show coder prtr_stressed at prtr_stage(0.30)
+    with Dissolve(0.12)
     coder "Masih belum."
     designer "Dua hari lagi, Luuk."
     coder "Iya."
+    show designer prtr_stressed at prtr_stage(0.70)
+    with Dissolve(0.12)
     "Jane menutup grup dan memeriksa galeri yang sekarang hanya dapat diuji menggunakan konten contoh."
 
     $ td_set_stress_level(min(100, stress_level + 5))
@@ -429,6 +507,8 @@ label ch8_scene_03:
     # MENU 07 — dialog biasa.
     menu:
         "Kita nggak bisa menampilkan bahan yang belum pernah kita terima.":
+            show coder prtr_arms_crossed at prtr_stage(0.30)
+            with Dissolve(0.12)
             coder "Kita nggak bisa menampilkan bahan yang belum pernah kita terima."
             designer "Iya. Jangan mengarang data koleksinya."
             coder "Setuju."
@@ -466,12 +546,20 @@ label ch8_scene_03:
             designer "Setuju. Kita cuma catat fakta pekerjaan."
 
         "Kita juga harus siap menjelaskan bagian yang belum selesai.":
+            show coder prtr_thinking at prtr_stage(0.30)
+            with Dissolve(0.12)
             coder "Kita juga harus siap menjelaskan bagian yang belum selesai."
             designer "Iya. Jangan pura-pura galeri final sudah lengkap."
 
+    show designer prtr_neutral at prtr_stage(0.70)
+    with Dissolve(0.12)
     designer "Sekarang keputusan galeri buat latihan demo gimana?"
+    show coder prtr_explaining at prtr_stage(0.30)
+    with Dissolve(0.12)
     coder "Ada dua cara yang sama-sama jujur. Tampilkan placeholder dengan label, atau jangan tampilkan bagian koleksi yang belum terverifikasi."
     designer "Dua-duanya nggak menggantikan bahan Adrian, ya."
+    show coder prtr_neutral at prtr_stage(0.30)
+    with Dissolve(0.12)
     coder "Iya."
 
     # MENU 09 — pilihan penting kedua; BUKAN bukti keenam.
@@ -493,6 +581,8 @@ label ch8_scene_03:
 
             "Jane menguji galeri dengan beberapa ukuran layar yang pernah dipakai sebelumnya."
             designer "Setidaknya tampilan demo bisa dijelaskan sesuai kondisinya."
+            show coder prtr_sad at prtr_stage(0.30)
+            with Dissolve(0.12)
             coder "Iya. Konten asli tetap belum selesai."
 
             $ td_set_stress_level(max(0, stress_level - 1))
@@ -510,9 +600,15 @@ label ch8_scene_03:
 
     "Luuk memeriksa lagi urutan presentasi sementara."
     designer "Bagian gue tetap jelasin desain dan pengujian tampilan."
+    show coder prtr_explaining at prtr_stage(0.30)
+    with Dissolve(0.12)
     coder "Gue jelasin implementasi dan batasan fungsi yang sudah diuji."
     designer "Kalau Adrian?"
+    show coder prtr_thinking at prtr_stage(0.30)
+    with Dissolve(0.12)
     coder "Kita belum tahu dia bakal bawa apa, atau bahkan persiapannya sampai mana."
+    show coder prtr_neutral at prtr_stage(0.30)
+    with Dissolve(0.12)
     designer "Iya. Besok harus ada kepastian kehadirannya juga."
     "Mereka mencatat masalah konten sebagai pekerjaan belum selesai, bukan sebagai hasil yang sudah berhasil."
 
@@ -525,16 +621,21 @@ label ch8_scene_03:
 # ============================================================
 label ch8_scene_04:
     $ days_left = 1
-    scene black with dissolve
+    scene expression "images/bg/td_kontrakan_pagi.webp" with dissolve
     $ hud_visible = True
-    show coder at posisi_kiri_2
-    show designer at posisi_kanan_2
+    show coder prtr_home at prtr_stage(0.30)
+    show designer prtr_neutral at prtr_stage(0.70)
+    with Dissolve(0.25)
 
-    "Satu hari sebelum presentasi, Luuk dan Jane kembali menguji versi Museum Arunika di dua laptop."
+    "Satu hari sebelum presentasi, Luuk dan Jane kembali berkumpul di kontrakan Luuk pada pagi hari untuk menguji versi Museum Arunika di dua laptop."
     "Mereka menggunakan data baru dan mengikuti tombol sesuai urutan yang akan dijelaskan saat demo."
+    show designer prtr_explaining at prtr_stage(0.70)
+    with Dissolve(0.12)
     designer "Oke. Jangan pakai data yang kemarin lagi."
     coder "Udah gue siapin dua set baru."
     designer "Mulai dari beranda."
+    show designer prtr_neutral at prtr_stage(0.70)
+    with Dissolve(0.12)
     "Jane mengikuti alur pengunjung, sementara Luuk mencatat hasil di laptopnya."
 
     if pemulihan_ch8 == "jalur_inti":
@@ -556,9 +657,13 @@ label ch8_scene_04:
         coder "Iya. Jangan dilewati cuma karena waktunya mepet."
 
     "Mereka menemukan satu perbedaan kecil pada data uji baru dan memperbaiki langkah reproduksinya dalam catatan."
+    show designer prtr_thinking at prtr_stage(0.70)
+    with Dissolve(0.12)
     designer "Masih ada masalah, tapi sekarang kita tahu letaknya."
     coder "Iya."
     designer "Terus gimana?"
+    show designer prtr_neutral at prtr_stage(0.70)
+    with Dissolve(0.12)
     coder "Kita harus putuskan apakah memakai versi yang sudah cukup teruji, atau mencoba tambalan tambahan hari ini."
 
     $ td_set_stress_level(min(100, stress_level + 3))
@@ -585,8 +690,8 @@ label ch8_scene_04:
             $ keputusan_build_ch8 = "bekukan"
             coder "Bekukan versi yang sudah diuji, lalu siapkan demo sesuai batasnya."
             designer "Oke. Jangan ada fitur baru mendadak."
-            coder "Kita simpan cadangan, lalu ulang tes pada jalur yang benar-benar bisa ditunjukkan."
-            "Luuk menyimpan salinan versi yang telah mereka uji pada kedua laptop."
+            coder "Kita bekukan versi yang udah diuji sebagai cadangan. Kalau besok masih ada pemeriksaan akhir, pakai salinan terpisah."
+            "Luuk menyimpan versi yang telah mereka uji pada kedua laptop sebagai cadangan yang tidak akan diubah, lalu menyiapkan salinan terpisah untuk pemeriksaan akhir."
             "Jane mengulang langkah yang dapat didemonstrasikan dan menandai keterbatasan sisanya."
 
             if pemulihan_ch8 == "jalur_inti":
@@ -651,14 +756,15 @@ label ch8_scene_04:
 
 # ============================================================
 # SCENE 05 — TOMORROW | H-1 (sore)
-# Menu 13–15: dialog biasa. Presentasi belum terjadi.
+# Menu 13: poin Good/True atau netral. Menu 14–15: dialog biasa. Presentasi belum terjadi.
 # ============================================================
 label ch8_scene_05:
     $ days_left = 1
-    scene black with dissolve
+    scene expression "images/bg/td_area_kampus_sore.webp" with dissolve
     $ hud_visible = True
-    show coder at posisi_kiri_2
-    show designer at posisi_kanan_2
+    show coder prtr_outdoor at prtr_stage(0.30)
+    show designer prtr_outdoor at prtr_stage(0.70)
+    with Dissolve(0.25)
 
     "Sore harinya, Luuk dan Jane duduk di area kampus dengan dua laptop yang sudah ditutup."
     "Mereka sudah menyiapkan urutan demo serta catatan fungsi yang dapat dan belum dapat dijalankan."
@@ -676,14 +782,16 @@ label ch8_scene_05:
         coder "Iya. Tapi tetap jelaskan kalau bahannya belum diterima."
 
     if keputusan_build_ch8 == "bekukan":
-        designer "Kita bawa versi yang sudah kita simpan dan tes, dengan fitur yang masih terbatas."
-        coder "Iya. Kalau ditanya yang belum jalan, jawab sesuai hasilnya."
+        designer "Versi yang udah kita simpan dan tes tetap jadi cadangan. Besok kalau ada perbaikan terakhir, kita pakai salinannya aja."
+        coder "Iya. Kita pakai hasil perbaikan cuma kalau tesnya lolos. Kalau ditanya yang belum jalan, jawab sesuai hasilnya."
     else:
         designer "Perbaikan terakhir nambah beberapa fungsi, tapi ada jalur yang belum diuji lengkap."
         coder "Iya. Kita tetap siapkan cadangan dan jangan mengklaim semuanya stabil."
 
     designer "Sekarang soal Adrian."
     coder "Iya."
+    show designer prtr_outdoor_checking_phone at prtr_stage(0.70)
+    with Dissolve(0.12)
     "Jane membuka grup dan mengetik pesan terakhir mengenai kesiapan presentasi."
     "Jane (grup): Adrian, besok presentasi kelompok. Tolong konfirmasi kehadiranmu dan kirim bahan yang sudah selesai malam ini jika ada."
     "Mereka menunggu beberapa menit."
@@ -705,12 +813,18 @@ label ch8_scene_05:
     coder "Jane."
     designer "Apa?"
     coder "Stay with me."
+    show designer prtr_outdoor at prtr_stage(0.70)
+    with Dissolve(0.12)
     "Jane menoleh."
     designer "..."
     designer "Lah, sekarang lo?"
     coder "Iya."
     coder "Lo sendiri yang bilang waktu di kontrakan."
+    show coder prtr_outdoor_hands_in_pockets at prtr_stage(0.30)
+    with Dissolve(0.12)
     designer "Heh."
+    show coder prtr_outdoor at prtr_stage(0.30)
+    with Dissolve(0.12)
     coder "Udah. Kita fokus siapin punya kita dulu."
     designer "..."
     designer "Iya, deh."
@@ -815,6 +929,12 @@ label ch8_scene_05:
             designer "Sampai besok."
 
     "Mereka pulang dengan persiapan yang tidak sepenuhnya sempurna, tetapi dengan gambaran yang lebih jujur tentang kondisi Museum Arunika."
+    show designer prtr_outdoor_walking at prtr_travel(0.70, 1.30)
+    pause 0.6
+    hide designer
+    show coder prtr_outdoor_walking at prtr_travel(0.30, 1.30)
+    pause 0.6
+    hide coder
     "Adrian belum memberikan bahan dan kehadirannya belum pasti."
     "Besok, semua yang mereka kerjakan selama tiga bulan terakhir akhirnya akan diuji."
     "Dan apa pun yang terjadi, Luuk dan Jane harus menjelaskan hasilnya di hadapan dosen."

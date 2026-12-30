@@ -19,7 +19,7 @@ label chapter_1:
 # =====================================================================
 
 label ch1_scene_01:
-    scene expression "images/bg/td_perpustakaan_siang.jpg" with dissolve
+    scene expression "images/bg/td_perpustakaan_siang.webp" with dissolve
 
     $ hud_visible = True
 
@@ -32,10 +32,10 @@ label ch1_scene_01:
     if not td_gameplay_guide_seen:
         call screen td_gameplay_guide
         $ td_gameplay_guide_seen = True
-    $ td_set_website_progress(min(100, website_progress + td_progress(10)), "Rencana proyek siap")
 
-    show designer at posisi_kanan_2
-    show coder at enter_left
+    show designer prtr_neutral at prtr_stage(0.70)
+    with dissolve
+    show coder prtr_neutral at prtr_travel(-0.30, 0.30)
     pause 0.6
 
     designer "Eh, sini."
@@ -44,11 +44,15 @@ label ch1_scene_01:
     coder "Gue kira gue telat."
     designer "Belum. Masih sesuai jamnya, kok."
     coder "Syukurlah."
+    show designer prtr_skeptical at prtr_stage(0.70)
+    with Dissolve(0.12)
     designer "Tapi tumben juga lo datang tepat waktu."
 
     # PILIHAN 1 — Hanya mengubah respons Coder
     menu:
         "Ya masa gue telat terus.":
+            show coder prtr_embarrassed at prtr_stage(0.30)
+            with Dissolve(0.12)
             coder "Ya masa gue telat terus."
             designer "Kemarin pas kelas juga lo hampir kesiangan."
             coder "Iya, kan hampir. Bukan beneran."
@@ -61,20 +65,24 @@ label ch1_scene_01:
             designer "Bagus, hari ini lo nggak telat."
             coder "Nah, gitu dong."
 
+    show designer prtr_neutral at prtr_stage(0.70)
+    with Dissolve(0.12)
     designer "Btw, Adrian udah ngabarin lo belum?"
     coder "Belum ngecek grup gue"
     designer "Tadi katanya lagi ke sini"
     coder "Oh, ya udah. Tunggu bentar"
     designer "Iya. Sambil nunggu, lo udah kepikiran mau bikin web apa?"
+    show coder prtr_thinking at prtr_stage(0.30)
+    with Dissolve(0.12)
     coder "Belum yang jelas. Gue malah mau denger ide lo dulu."
     designer "Gue ada satu, sih. Nanti tunggu lengkap aja."
     coder "Oke."
 
     "Tak lama kemudian, anggota ketiga mereka datang sambil membawa tas."
 
-    show coder at kiri_3
-    show designer at tengah_3
-    show anomaly at masuk_kanan_3
+    show coder prtr_neutral at prtr_travel(0.30, 0.20)
+    show designer prtr_neutral at prtr_travel(0.70, 0.50)
+    show anomaly prtr_neutral at prtr_travel(1.30, 0.80)
     pause 0.6
 
     anomaly "Eh, di sini, ya?"
@@ -103,26 +111,40 @@ label ch1_scene_01:
 label ch1_scene_02:
     "Jane membuka catatan di HP-nya."
 
-    designer "Jadi, minggu depan dosen minta gambaran konsep web, kan?"
-    coder "Iya. Belum harus jadi, yang penting arahnya jelas."
+    designer "Jadi, hari ini kita tentuin dulu konsep website yang mau kita bikin, ya?"
+    coder "Iya. Yang penting kita sepakat dulu soal konsep sama fitur utamanya."
+    show designer prtr_explaining at prtr_stage(0.50)
+    with Dissolve(0.12)
     designer "Nah, gue kepikiran bikin website museum."
     coder "Museum?"
     designer "Iya. Yang ada informasi tempatnya, koleksinya, sama pesan tiket."
     coder "Oh, bisa juga."
     designer "Menurut lo ribet nggak?"
+    show coder prtr_thinking at prtr_stage(0.20)
+    with Dissolve(0.12)
     coder "Kalau cuma tampilan mah enggak. Yang perlu dipikirin sistem tiketnya."
     designer "Kan tugasnya memang harus interaktif."
+    show coder prtr_thinking at prtr_stage(0.20)
+    with Dissolve(0.12)
     coder "Iya, gue tahu. Gue cuma mikirin cara bikinnya."
     designer "Misalnya pengunjung bisa pilih tanggal sama jumlah tiket."
     coder "Terus isi nama atau data pengunjung."
     designer "Habis itu ada konfirmasi pesanan."
     coder "Nah, itu masuk akal."
 
-    "The Anomaly mengikuti pembicaraan sambil sesekali melihat catatan di layar HP-nya."
+    show designer prtr_neutral at prtr_stage(0.50)
+    show anomaly prtr_checking_phone at prtr_stage(0.80)
+    with Dissolve(0.12)
+    "Adrian mengikuti pembicaraan sambil sesekali melihat catatan di layar HP-nya."
 
     designer "Kalau museumnya bikin sendiri aja gimana? Maksud gue, museum fiktif."
     coder "Malah lebih gampang. Kita bisa bikin informasi sama koleksinya sendiri."
+    show anomaly prtr_confused at prtr_stage(0.80)
+    with Dissolve(0.12)
     anomaly "Oh, museum buatan kita gitu?"
+    show anomaly prtr_neutral at prtr_stage(0.80)
+    show coder prtr_neutral at prtr_stage(0.20)
+    with Dissolve(0.12)
     designer "Iya, kurang lebih."
     anomaly "Oke."
 
@@ -137,12 +159,21 @@ label ch1_scene_02:
     designer "Berarti oke?"
     coder "Oke."
     designer "Lo gimana?"
+    show designer prtr_skeptical at prtr_stage(0.50)
+    show anomaly prtr_happy at prtr_stage(0.80)
+    with Dissolve(0.12)
     anomaly "Bagus sih, menurut gue."
     designer "Yaudah, sementara itu dulu."
 
+    show anomaly prtr_neutral at prtr_stage(0.80)
+    show coder prtr_explaining at prtr_stage(0.20)
+    with Dissolve(0.12)
     coder "Berarti kita punya info museum, galeri koleksi, sama halaman tiket."
     designer "Sama jam buka dan harga tiket."
     coder "Iya. Tapi pembayaran jangan yang beneran dulu."
+    show designer prtr_neutral at prtr_stage(0.50)
+    show coder prtr_neutral at prtr_stage(0.20)
+    with Dissolve(0.12)
     designer "Maksudnya simulasi?"
     coder "Iya. Sampai ada ringkasan dan konfirmasi pesanan aja."
     designer "Setuju. Yang penting alurnya jalan."
@@ -195,18 +226,29 @@ label ch1_scene_02:
 # =====================================================================
 
 label ch1_scene_03:
+    show designer prtr_explaining at prtr_stage(0.50)
+    with Dissolve(0.12)
     designer "Nah, sekarang pembagian kerja."
+    show coder prtr_explaining at prtr_stage(0.20)
+    with Dissolve(0.12)
     coder "Gue coding, ya. Struktur web sama fitur tiketnya."
     designer "Oke. Gue UI/UX, layout, sama prototype."
     coder "Nanti kalau desain form tiketnya udah ada, kirim ke gue."
     designer "Iya, biar nggak beda pas dibikin."
+    show coder prtr_neutral at prtr_stage(0.20)
+    show designer prtr_neutral at prtr_stage(0.50)
+    with Dissolve(0.12)
     coder "Terus buat konten museumnya gimana?"
 
     "Luuk dan Jane menoleh ke anggota ketiga mereka."
 
+    show anomaly prtr_shrugging at prtr_stage(0.80)
+    with Dissolve(0.12)
     anomaly "Hmm..."
     anomaly "Gue ikut pembagiannya aja sih."
 
+    show anomaly prtr_neutral at prtr_stage(0.80)
+    with Dissolve(0.12)
     # PILIHAN 3 — Cara mengajak Anomaly, pembagian akhirnya sama
     menu:
         "Tanya dia lebih nyaman ngerjain bagian apa.":
@@ -231,10 +273,16 @@ label ch1_scene_03:
     coder "Gue bikin struktur proyek sama alur form tiketnya dulu."
     designer "Terus buat kontennya, kita butuh beberapa bahan."
     anomaly "Kayak apa?"
+    show designer prtr_explaining at prtr_stage(0.50)
+    with Dissolve(0.12)
     designer "Buat awal, coba kumpulin sepuluh gambar referensi dan deskripsi singkat lima koleksi museum."
     anomaly "Sepuluh gambar, lima deskripsi?"
     designer "Iya. Nggak perlu panjang-panjang dulu. Nanti kita sesuaikan sama desain."
+    show designer prtr_neutral at prtr_stage(0.50)
+    with Dissolve(0.12)
     anomaly "Oke."
+    show coder prtr_explaining at prtr_stage(0.20)
+    with Dissolve(0.12)
     coder "Kalau susah cari referensi, bilang di grup aja."
     anomaly "Iya, siap."
     designer "Nanti gue bikin folder Drive buat asetnya, ya."
@@ -270,15 +318,24 @@ label ch1_scene_04:
     designer "Gue bawa wireframe. Lo bawa struktur web sama form tiket."
     coder "Siap."
 
+    show coder prtr_neutral at prtr_stage(0.20)
+    show anomaly prtr_checking_phone at prtr_stage(0.80)
+    with Dissolve(0.12)
     "HP di tangan anggota ketiga mereka menyala sebentar. Dia melihat layarnya."
 
     designer "Terus buat konten museum..."
+    show coder prtr_thinking at prtr_stage(0.20)
+    show designer prtr_arms_crossed at prtr_stage(0.50)
+    with Dissolve(0.12)
     designer "Lo ingat targetnya, kan?"
     anomaly "Hm?"
     anomaly "Oh, iya. Sepuluh gambar sama lima deskripsi koleksi."
     designer "Iya, itu."
     anomaly "Oke."
 
+    show anomaly prtr_neutral at prtr_stage(0.80)
+    show designer prtr_neutral at prtr_stage(0.50)
+    with Dissolve(0.12)
     "Dia mematikan layar HP dan kembali memperhatikan pembicaraan."
     "Luuk sempat melihatnya sekilas, lalu kembali ke catatannya sendiri."
 
@@ -286,27 +343,43 @@ label ch1_scene_04:
     designer "Kayaknya udah. Nanti kalau ada yang kepikiran, tinggal bahas di grup."
     anomaly "Iya."
 
+    # Progress diberikan setelah konsep, pembagian tugas, dan target awal disepakati.
+    $ td_set_website_progress(min(100, website_progress + td_progress(10)), "Rencana proyek siap")
+
     "Mereka mulai merapikan barang."
 
     anomaly "Gue balik duluan, ya."
     coder "Oh, oke."
+    show designer prtr_skeptical at prtr_stage(0.50)
+    with Dissolve(0.12)
     designer "Oke, hati-hati."
     anomaly "Iya, sampai nanti."
 
-    show anomaly at exit_right
-    show coder at move_left
-    show designer at move_right
+    show anomaly prtr_neutral at prtr_travel(0.80, 1.30)
     pause 0.6
     hide anomaly
+    show coder prtr_neutral at prtr_travel(0.20, 0.30)
+    show designer prtr_neutral at prtr_travel(0.50, 0.70)
+    pause 0.6
 
+    show designer prtr_skeptical at prtr_stage(0.70)
+    with Dissolve(0.12)
     "Tinggal Luuk dan Jane di tempat duduk itu."
 
     designer "Yaudah, kita juga beres-beres."
     coder "Eh, lo langsung pulang?"
+    show designer prtr_neutral at prtr_stage(0.70)
+    with Dissolve(0.12)
     designer "Belum tahu. Laper, sih."
     coder "Nah, sama."
     designer "Makan dulu aja, yuk."
     coder "Ayo."
+    show designer prtr_neutral at prtr_travel(0.70, 1.30)
+    pause 0.6
+    hide designer
+    show coder prtr_neutral at prtr_travel(0.30, 1.30)
+    pause 0.6
+    hide coder
 
     jump ch1_scene_05
 
@@ -322,33 +395,49 @@ label ch1_scene_05:
     "Seperti dua hari lalu, mereka mampir ke warung dekat kampus."
     "Setelah memesan makanan, keduanya duduk di meja yang biasa mereka pilih."
 
-    show coder at posisi_kiri_2
-    show designer at posisi_kanan_2
+    show coder prtr_neutral at prtr_stage(0.30)
+    show designer prtr_neutral at prtr_stage(0.70)
+    with Dissolve(0.25)
 
+    show coder prtr_happy at prtr_stage(0.30)
+    with Dissolve(0.12)
     coder "Akhirnya makan juga."
     designer "Lo tadi belum sarapan?"
     coder "Cuma minum. Tadi buru-buru."
     designer "Pantes dari tadi liat jam mulu."
+    show coder prtr_neutral at prtr_stage(0.30)
+    with Dissolve(0.12)
     coder "Gue liat jam karena lapar, bukan karena rapatnya lama."
     designer "Iya, iya."
     designer "Eh, kalau web ini beneran jadi, lumayan buat portofolio kita."
     coder "Tumben mikir sampai situ."
     designer "Ya daripada habis dinilai terus dibuang."
     coder "Bener juga, sih."
+    show designer prtr_explaining at prtr_stage(0.70)
+    with Dissolve(0.12)
     designer "Makanya gue pengen desainnya agak serius."
     coder "Oke. Nanti gue coba bikin fiturnya yang bener."
     designer "Gue inget omongan lo, ya."
+    show coder prtr_embarrassed at prtr_stage(0.30)
+    show designer prtr_neutral at prtr_stage(0.70)
+    with Dissolve(0.12)
     coder "Aduh, nyesel gue ngomong."
 
+    show coder prtr_neutral at prtr_stage(0.30)
+    with Dissolve(0.12)
     "Mereka sempat membahas beberapa hal kecil tentang tugas mata kuliah lain."
     "Obrolannya lalu kembali ke rapat tadi."
 
     designer "Eh, menurut lo anggota ketiga kita gimana?"
     coder "Gimana apanya?"
+    show designer prtr_thinking at prtr_stage(0.70)
+    with Dissolve(0.12)
     designer "Tadi dia lebih banyak diem."
     coder "Iya, emang pendiem kayaknya."
     designer "Bukan masalah sih. Gue cuma belum tahu dia udah paham apa belum."
     coder "Pas kita ulangin targetnya, dia inget kok."
+    show designer prtr_neutral at prtr_stage(0.70)
+    with Dissolve(0.12)
     designer "Iya, bener."
     designer "Cuma nanti kan bagian galeri butuh bahan dari dia."
     coder "Hmm."

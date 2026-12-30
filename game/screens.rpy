@@ -457,6 +457,14 @@ style navigation_button_text is td_menu_button_text:
 screen main_menu():
 
     tag menu
+
+    default td_intro = td_splash_pending_menu
+    default td_menu_ready = False
+    default td_delay = 1.25 if td_intro else 0.12
+
+    on "show" action SetVariable("td_splash_pending_menu", False)
+
+    timer (2.8 if td_intro else 1.65) action SetScreenVariable("td_menu_ready", True)
     
     use td_menu_ambient
 
@@ -494,34 +502,39 @@ screen main_menu():
         xpos 125
         ypos 465
         spacing 4
-        at td_menu_enter(0.12)
 
         textbutton _("START") action Start():
             style "td_menu_button"
             default_focus True
-            at td_menu_hover
+            sensitive td_menu_ready
+            at td_menu_hover, td_splash_button(td_delay)
 
         textbutton _("LOAD") action ShowMenu("load"):
             style "td_menu_button"
-            at td_menu_hover
+            sensitive td_menu_ready
+            at td_menu_hover, td_splash_button(td_delay+0.18)
 
         textbutton _("SETTINGS") action ShowMenu("preferences"):
             style "td_menu_button"
-            at td_menu_hover
+            sensitive td_menu_ready
+            at td_menu_hover, td_splash_button(td_delay+0.36)
 
         textbutton _("ABOUT") action ShowMenu("about"):
             style "td_menu_button"
-            at td_menu_hover
+            sensitive td_menu_ready
+            at td_menu_hover, td_splash_button(td_delay+0.54)
 
         if renpy.variant("pc") or (renpy.variant("web") and not renpy.variant("mobile")):
             textbutton _("KEYBINDS") action ShowMenu("help"):
                 style "td_menu_button"
-                at td_menu_hover
+                sensitive td_menu_ready
+                at td_menu_hover, td_splash_button(td_delay+0.72)
 
         if renpy.variant("pc"):
             textbutton _("QUIT") action Quit(confirm=True):
                 style "td_menu_button"
-                at td_menu_hover
+                sensitive td_menu_ready
+                at td_menu_hover, td_splash_button(td_delay+0.90)
 
     # Automatically follows config.version in options.rpy.
     text ("VERSION " + config.version):
@@ -531,7 +544,12 @@ screen main_menu():
         size 19
         kerning 3
         color "#818B98"
-        at td_menu_enter(0.24)
+        at td_menu_enter(td_delay+1.1)
+
+    # Fade in from the final black splash frame.
+    if td_intro:
+        add Solid("#000000"):
+            at td_splash_black_reveal
 
 
 transform td_menu_enter(delay=0.0):

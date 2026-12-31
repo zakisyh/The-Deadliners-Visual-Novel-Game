@@ -34,7 +34,7 @@ label chapter_2:
 
     scene black with fade
 
-    play music "audio/BGM/Carefree.mp3" loop volume 0.5 
+    play music "audio/BGM/Carefree.mp3" fadeout 1.0 fadein 1.0 loop volume 0.38
 
     centered "{size=50}CHAPTER 02{/size}\n{size=42}WE STILL HAVE TIME{/size}\n{size=34}81 DAYS LEFT{/size}"
 
@@ -369,6 +369,7 @@ label ch2_scene_02:
 
     "Luuk mengisi beberapa data percobaan."
 
+    play sound "<from 2.23 to 2.88>audio/SFX/mouse_click_SFX.mp3" noloop volume 0.38
     "Ia menekan tombol konfirmasi."
 
     "Tidak terjadi apa-apa."
@@ -405,10 +406,13 @@ label ch2_scene_02:
 
     show coder prtr_home_coffee at prtr_stage(0.50)
     with Dissolve(0.12)
+    play sound "<from 1.05 to 4.30>audio/SFX/keyboard_typ_SFX.mp3" noloop volume 0.30
     "Luuk menyesap minumannya, lalu kembali mengetik."
+    stop sound fadeout 0.10
 
     show coder prtr_home at prtr_stage(0.50)
     with Dissolve(0.12)
+    play sound "audio/SFX/hp_getar_SFX.mp3" noloop volume 0.55
     "Beberapa menit kemudian, ponselnya bergetar."
 
     "Jane (chat): Luukkk"
@@ -722,17 +726,22 @@ label ch2_scene_03:
 
     # Lokasi: Kontrakan Luuk, siang hingga sore.
 
+    play sound "<from 1.85 to 4.10>audio/SFX/ketuk_pintu_SFX.mp3" noloop volume 0.65
     "Siang berikutnya, Jane datang ke kontrakan Luuk membawa laptop dan perlengkapan kuliah."
+
+    coder "Masuk."
+
+    play sound "<from 0.82 to 4.40>audio/SFX/Buka_Pintu_SFX.MP3" noloop volume 0.48
+    "Luuk membuka pintu untuk Jane."
 
     show coder prtr_home at prtr_travel(0.50, 0.30)
     show designer prtr_neutral at prtr_travel(1.30, 0.70)
     pause 0.6
 
+    play sound "<from 0.98 to 2.70>audio/SFX/Tutup_Pintu_SFX.MP3" noloop volume 0.48
     "Luuk sedang menyiapkan meja agar mereka bisa membuka kedua laptop berdampingan."
 
     designer "Woy."
-
-    coder "Masuk."
 
     designer "Lo udah makan?"
 
@@ -911,7 +920,9 @@ label ch2_scene_03:
 
     "Beberapa saat kemudian, keduanya mulai bekerja."
 
+    play sound "<from 1.05 to 4.30>audio/SFX/keyboard_typ_SFX.mp3" noloop volume 0.30
     "Jane memperbaiki rancangan halaman booking, sedangkan Luuk mengubah kode sesuai susunan yang mereka sepakati."
+    stop sound fadeout 0.10
 
     "Pada percobaan pertama, beberapa elemen tidak muncul di posisi yang seharusnya."
 
@@ -1301,11 +1312,11 @@ label ch2_scene_04:
 
     "Jane (chat): Iya, gue liat."
 
-    designer "Jawabannya pendek banget."
+    "Jane (chat): Jawabannya pendek banget."
 
-    coder "Iya."
+    "Luuk (chat): Iya."
 
-    designer "Gue kira dia bakal jelasin udah ngerjain apa."
+    "Jane (chat): Gue kira dia bakal jelasin udah ngerjain apa."
 
 
     # ========================================================
@@ -1322,26 +1333,26 @@ label ch2_scene_04:
 
             show coder prtr_home_holding_laptop at prtr_stage(0.50)
             with Dissolve(0.12)
-            coder "Mungkin emang belum ada yang dikerjain."
+            "Luuk (chat): Mungkin emang belum ada yang dikerjain."
 
-            designer "Ya, kemungkinan."
+            "Jane (chat): Ya, kemungkinan."
 
-            coder "Nanti kita tanya lagi kalau udah beberapa hari."
+            "Luuk (chat): Nanti kita tanya lagi kalau udah beberapa hari."
 
-            designer "Oke."
+            "Jane (chat): Oke."
 
 
         "Setidaknya sekarang kita tahu dia belum selesai.":
 
             show coder prtr_home at prtr_stage(0.50)
             with Dissolve(0.12)
-            coder "Setidaknya sekarang kita tahu dia belum selesai."
+            "Luuk (chat): Setidaknya sekarang kita tahu dia belum selesai."
 
-            designer "Iya, sih."
+            "Jane (chat): Iya, sih."
 
-            coder "Daripada kita nebak-nebak."
+            "Luuk (chat): Daripada kita nebak-nebak."
 
-            designer "Bener juga."
+            "Jane (chat): Bener juga."
 
 
     # ========================================================
@@ -1354,6 +1365,7 @@ label ch2_scene_04:
     with Dissolve(0.12)
     "Jane (chat): Oke. Nanti gue ke sana."
 
+    play sound "<from 1.85 to 4.10>audio/SFX/ketuk_pintu_SFX.mp3" noloop volume 0.65
     "Siang harinya, Jane tiba di kontrakan Luuk."
 
     show coder prtr_home at prtr_travel(0.50, 0.30)
@@ -1750,6 +1762,7 @@ label ch2_scene_05:
 
     "Di luar proyek museum, tugas mata kuliah lain terus berdatangan."
 
+    play sound "<to 1.15>audio/SFX/chat_masuk_SFX.mp3" noloop volume 0.55
     "Malam ini, Luuk sedang mengerjakan tugas Pemrograman Berorientasi Objek ketika Jane mengirim pesan."
 
     "Jane (chat): Luuk."

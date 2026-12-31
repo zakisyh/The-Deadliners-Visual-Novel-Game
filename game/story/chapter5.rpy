@@ -35,6 +35,7 @@ label chapter_5:
     $ hud_visible = False
     $ days_left = 42
     scene black with fade
+    play music "audio/BGM/insomniac.mp3" fadeout 1.0 fadein 1.0 loop volume 0.37
     centered "{size=50}CHAPTER 05{/size}\n{size=42}PIECES THAT DON'T FIT{/size}\n{size=34}42 DAYS LEFT{/size}"
     jump ch5_scene_01
 
@@ -451,6 +452,7 @@ label ch5_scene_03:
     "Jane mengetik pesan singkat di grup kelompok."
     "Jane (grup): Adrian, bahan koleksi Museum Arunika sudah ada yang bisa dikirim? Kalau belum, kendalanya apa?"
     "Mereka menunggu sambil memeriksa kembali desain galeri."
+    play sound "<to 1.15>audio/SFX/chat_masuk_SFX.mp3" noloop volume 0.55
     "Beberapa menit kemudian, Adrian membalas."
     "Adrian (grup): Belum lengkap. Nanti kalau udah aku kirim."
     designer "..."
@@ -628,6 +630,7 @@ label ch5_scene_04:
     "Navigasi dasar sudah berjalan, tetapi beberapa bagian masih memakai data percobaan."
     designer "Kalau buka di layar laptop, lumayan."
     coder "Coba kecilin jendelanya."
+    play sound "<from 2.23 to 2.88>audio/SFX/mouse_click_SFX.mp3" noloop volume 0.38
     "Jane mengecilkan ukuran jendela browser."
     show designer prtr_surprised at prtr_stage(0.70)
     with Dissolve(0.12)
@@ -819,7 +822,7 @@ label ch5_scene_04:
             $ risiko_demo = max(0, risiko_demo - 1)
             $ td_set_stress_level(max(0, stress_level - 2))
 
-        "Jane, bantu gue tes satu bagian kecil dulu." if stress_level >= 65:
+        "Jane, bantu gue tes satu bagian kecil dulu." if stress_level >= 14:
             coder "Jane, bantu gue tes satu bagian kecil dulu."
             designer "Oke. Satu bagian aja, habis itu berhenti."
             $ td_set_stress_level(max(0, stress_level - 5))

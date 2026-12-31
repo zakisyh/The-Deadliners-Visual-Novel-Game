@@ -36,7 +36,7 @@ label chapter_3:
 
     scene black with fade
 
-    play music "audio/BGM/insomniac.mp3" loop volume 0.5
+    play music "audio/BGM/insomniac.mp3" fadeout 1.0 fadein 1.0 loop volume 0.38
 
     centered "{size=50}CHAPTER 03{/size}\n{size=42}JUST A FEW MORE THINGS{/size}\n{size=34}68 DAYS LEFT{/size}"
 
@@ -774,6 +774,7 @@ label ch3_scene_02:
 
     coder "Coba."
 
+    play sound "<from 2.23 to 2.88>audio/SFX/mouse_click_SFX.mp3" noloop volume 0.38
     "Jane menekan tombol konfirmasi."
 
     "Halaman belum memberikan peringatan yang jelas."
@@ -1109,6 +1110,7 @@ label ch3_scene_03:
 
     designer "Bener juga."
 
+    play sound "audio/SFX/hp_getar_SFX.mp3" noloop volume 0.55
     "Beberapa menit kemudian, ponsel Jane bergetar."
 
     designer "Oh, dibales."
@@ -1543,6 +1545,7 @@ label ch3_scene_04:
 
     "Jane (chat): Oke, otw."
 
+    play sound "<from 1.85 to 4.10>audio/SFX/ketuk_pintu_SFX.mp3" noloop volume 0.65
     "Tidak lama kemudian, Jane tiba membawa laptop."
 
     show coder prtr_home at prtr_travel(0.50, 0.30)
@@ -2017,6 +2020,7 @@ label ch3_scene_05:
 
     coder "Akhirnya."
 
+    play sound "<to 1.15>audio/SFX/chat_masuk_SFX.mp3" noloop volume 0.55
     "Sebuah notifikasi muncul di ponselnya."
 
     "Jane (chat): Luukkk."
@@ -2150,6 +2154,7 @@ label ch3_scene_05:
     # LANJUTAN SCENE 05
     # ========================================================
 
+    play sound "<from 2.23 to 2.88>audio/SFX/mouse_click_SFX.mp3" noloop volume 0.38
     "Luuk membuka halaman booking."
 
     designer "Eh, yang ini sekarang gimana?"

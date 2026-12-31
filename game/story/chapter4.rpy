@@ -32,6 +32,7 @@ label chapter_4:
     $ hud_visible = False
     $ days_left = 56
     scene black with fade
+    play music "audio/BGM/StudyandRelax.mp3" fadeout 1.0 fadein 1.0 loop volume 0.37
     centered "{size=50}CHAPTER 04{/size}\n{size=42}THE LIST KEEPS GROWING{/size}\n{size=34}56 DAYS LEFT{/size}"
     jump ch4_scene_01
 
@@ -334,6 +335,7 @@ label ch4_scene_02:
     show coder prtr_home at prtr_stage(0.50)
     with Dissolve(0.25)
 
+    play sound "<from 1.85 to 4.10>audio/SFX/ketuk_pintu_SFX.mp3" noloop volume 0.65
     "Tiga hari kemudian, Jane datang ke kontrakan Luuk."
     "Di meja sudah tersedia dua laptop dan beberapa catatan kecil yang dibuat pada pertemuan sebelumnya."
     "Luuk sedang membuka editor kode ketika Jane masuk."
@@ -645,6 +647,7 @@ label ch4_scene_03:
     "Jane (grup): Adrian, ada update bahan museum?"
     "Jane (grup): Kalau gambarnya belum lengkap, yang udah ada boleh dikirim dulu."
     "Pesan terkirim."
+    play sound "audio/SFX/hp_getar_SFX.mp3" noloop volume 0.55
     "Beberapa saat kemudian, ponsel Jane bergetar."
     "Adrian (grup): Belum. Lagi cari."
     designer "..."
@@ -847,6 +850,7 @@ label ch4_scene_03:
             designer "Sip."
             "Jane mengetik pesan singkat."
             "Jane (grup): Adrian, jangan lupa bahan museumnya, ya. Kita masih butuh buat galeri."
+            play sound "<to 1.15>audio/SFX/chat_masuk_SFX.mp3" noloop volume 0.55
             "Setelah beberapa saat, Adrian membalas."
             "Adrian (grup): Iya, nanti."
             designer "Oke, udah diingetin."
@@ -883,6 +887,7 @@ label ch4_scene_04:
     with Dissolve(0.25)
 
     "Tiga hari kemudian, Luuk kembali membuka proyek Museum Arunika dari kontrakannya."
+    play sound "<from 1.85 to 4.10>audio/SFX/ketuk_pintu_SFX.mp3" noloop volume 0.65
     "Hari itu Jane datang setelah menyelesaikan kelas."
 
     show coder prtr_home at prtr_travel(0.50, 0.30)
@@ -930,6 +935,7 @@ label ch4_scene_04:
     with Dissolve(0.12)
     designer "Oke. Coba buka booking."
     coder "Bentar."
+    play sound "<from 2.23 to 2.88>audio/SFX/mouse_click_SFX.mp3" noloop volume 0.38
     "Luuk menekan tombol pemesanan tiket."
     "Halaman booking berhasil ditampilkan."
     designer "Nah. Dari beranda udah bisa pindah."
@@ -1191,7 +1197,7 @@ label ch4_scene_04:
             $ risiko_demo = max(0, risiko_demo - 1)
             $ td_set_stress_level(max(0, stress_level - 2))
 
-        "Jane, bantu gue tes satu bagian kecil dulu." if stress_level >= 65:
+        "Jane, bantu gue tes satu bagian kecil dulu." if stress_level >= 5:
             coder "Jane, bantu gue tes satu bagian kecil dulu."
             designer "Oke. Satu bagian aja, habis itu berhenti."
             $ td_set_stress_level(max(0, stress_level - 5))
@@ -1202,7 +1208,9 @@ label ch4_scene_04:
         "Kita rapikan beberapa tautan tanpa tes ulang.":
             coder "Kita rapikan beberapa tautan tanpa tes ulang."
             designer "Tapi kalau nggak dites ulang, masih ada risikonya."
+            play sound "<from 1.05 to 4.30>audio/SFX/keyboard_typ_SFX.mp3" noloop volume 0.30
             "Luuk mengubah beberapa tujuan tautan sekaligus. Mereka menyimpan perubahan tanpa mengulang seluruh navigasi."
+            stop sound fadeout 0.10
             $ td_set_website_progress(min(100, website_progress + td_progress(4)))
             $ poin_bad += 2
             $ risiko_demo += 2
@@ -1241,6 +1249,7 @@ label ch4_scene_05:
     coder "Udah kebaca."
     designer "Oke, oke."
 
+    play sound "<from 1.92 to 2.60>audio/SFX/naruh_gelas_SFX.mp3" noloop volume 0.50
     "Jane duduk dan membuka catatan di laptopnya."
     designer "Eh, gue mau lihat daftar museum sebentar."
     coder "Oke."

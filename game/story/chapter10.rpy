@@ -18,6 +18,7 @@ label chapter_10:
         jump td_ending_bad
 
 label td_ending_good:
+    play music "audio/BGM/Carefree.mp3" fadeout 1.0 fadein 1.0 loop volume 0.36
     scene expression Transform("images/bg ( new )/Midday Warung Near Campus-1.png", xysize=(1920, 1080)) with dissolve
     show coder prtr_neutral at prtr_stage(0.30)
     show designer prtr_neutral at prtr_stage(0.70)
@@ -54,6 +55,7 @@ label td_ending_good:
     coder "Dosen menilai hasil kelompoknya."
     designer "Gue seneng kita berhasil. Tapi bagian itu... ya, agak kesel."
     coder "Sama."
+    play sound "<to 1.15>audio/SFX/chat_masuk_SFX.mp3" noloop volume 0.55
     "Sebuah pesan masuk ke grup."
     "Adrian (grup): Wah, A. Makasih ya semuanya."
     "Jane membaca pesan itu, lalu meletakkan ponselnya."
@@ -100,10 +102,12 @@ label td_ending_good:
     jump td_final_credits
 
 label td_ending_bad:
+    play music "audio/BGM/KevinMacLeod_CleanSoul.mp3" fadeout 1.0 fadein 1.0 loop volume 0.36
     scene expression Transform("images/bg ( new )/Midday Warung Near Campus-1.png", xysize=(1920, 1080)) with dissolve
     show coder prtr_sad at prtr_stage(0.30)
     show designer prtr_stressed at prtr_stage(0.70)
     with Dissolve(0.25)
+    play sound "<to 1.15>audio/SFX/chat_masuk_SFX.mp3" noloop volume 0.55
     "Luuk menerima pesan dari Jane tentang nilai. Mereka bertemu di warung dekat kampus setelah kelas."
     show designer prtr_thinking at prtr_stage(0.70)
     with Dissolve(0.12)
@@ -160,6 +164,7 @@ label td_ending_bad:
     jump td_final_credits
 
 label td_ending_true:
+    play music "audio/BGM/KevinMacLeod_CleanSoul.mp3" fadeout 1.0 fadein 1.0 loop volume 0.36
     scene expression Transform("images/bg ( new )/Midday Warung Near Campus-1.png", xysize=(1920, 1080)) with dissolve
     show coder prtr_neutral at prtr_stage(0.30)
     show designer prtr_thinking at prtr_stage(0.70)
@@ -219,10 +224,12 @@ label td_ending_true:
     jump td_final_credits
 
 label td_ending_secret:
+    play music "audio/BGM/StudyandRelax.mp3" fadeout 1.0 fadein 1.0 loop volume 0.36
     scene expression Transform("images/bg ( new )/Midday Warung Near Campus-1.png", xysize=(1920, 1080)) with dissolve
     show coder prtr_neutral at prtr_stage(0.30)
     show designer prtr_neutral at prtr_stage(0.70)
     with Dissolve(0.25)
+    play sound "<to 1.15>audio/SFX/chat_masuk_SFX.mp3" noloop volume 0.55
     "Jane mengirim pesan singkat kepada Luuk. Nilai telah diumumkan."
     "Mereka bertemu di warung dekat kampus dan membuka hasilnya bersama."
     centered "{size=40}HASIL PENILAIAN MUSEUM ARUNIKA{/size}\n\nLuuk — A\nJane — A\nAdrian — E"
@@ -292,4 +299,5 @@ label td_final_credits:
     centered "{size=55}THE DEADLINERS{/size}\n\n{size=30}90 days. One project. Different consequences.{/size}"
     centered "{size=36}THANK YOU FOR PLAYING{/size}"
 
+    stop music fadeout 1.0
     return

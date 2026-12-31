@@ -45,6 +45,7 @@ label chapter_6:
     $ days_left = 27
 
     scene black with fade
+    play music "audio/BGM/KevinMacLeod_CleanSoul.mp3" fadeout 1.0 fadein 1.0 loop volume 0.37
 
     centered "{size=50}CHAPTER 06{/size}\n{size=42}THE PARTS BETWEEN{/size}\n{size=34}27 DAYS LEFT{/size}"
 
@@ -376,6 +377,7 @@ label ch6_scene_02:
     show coder prtr_home at prtr_stage(0.50)
     with Dissolve(0.25)
 
+    play sound "<from 1.85 to 4.10>audio/SFX/ketuk_pintu_SFX.mp3" noloop volume 0.65
     "Tiga hari kemudian, Jane datang ke kontrakan Luuk untuk menguji website."
 
     show coder prtr_home at prtr_travel(0.50, 0.30)
@@ -825,6 +827,7 @@ label ch6_scene_03:
     # LANJUTAN
     # --------------------------------------------------------
 
+    play sound "audio/SFX/hp_getar_SFX.mp3" noloop volume 0.55
     "Ponsel Jane akhirnya bergetar."
 
     "Adrian (grup): Masih nyari. Belum bisa pasti."
@@ -1319,6 +1322,7 @@ label ch6_scene_04:
 
             # Pengujian simulasi.
 
+            play sound "<from 2.23 to 2.88>audio/SFX/mouse_click_SFX.mp3" noloop volume 0.38
             "Jane menekan tombol melanjutkan dari ringkasan ke halaman konfirmasi simulasi."
 
             "Awalnya salah satu tombol masih kembali ke halaman yang tidak sesuai."
@@ -1425,7 +1429,7 @@ label ch6_scene_04:
             $ risiko_demo = max(0, risiko_demo - 1)
             $ td_set_stress_level(max(0, stress_level - 2))
 
-        "Jane, bantu gue tes satu bagian kecil dulu." if stress_level >= 65:
+        "Jane, bantu gue tes satu bagian kecil dulu." if stress_level >= 25:
             coder "Jane, bantu gue tes satu bagian kecil dulu."
             designer "Oke. Satu bagian aja, habis itu berhenti."
             $ td_set_stress_level(max(0, stress_level - 5))

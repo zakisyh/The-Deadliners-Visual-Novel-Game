@@ -31,6 +31,7 @@ label chapter_7:
     $ hud_visible = False
     $ days_left = 12
     scene black with fade
+    play music "audio/BGM/KevinMacLeod_Nerves.mp3" fadeout 1.0 fadein 1.0 loop volume 0.34
     centered "{size=50}CHAPTER 07{/size}\n{size=42}THE FINAL CHECKLIST{/size}\n{size=34}12 DAYS LEFT{/size}"
     jump ch7_scene_01
 
@@ -113,7 +114,9 @@ label ch7_scene_01:
     designer "Yang ini belum bisa dibilang konten final."
     coder "Iya. Jangan sampai pas presentasi kita nyebutnya koleksi asli."
     designer "Pasti."
+    play sound "<from 1.05 to 4.30>audio/SFX/keyboard_typ_SFX.mp3" noloop volume 0.30
     "Jane membuka halaman booking dan mulai memasukkan data percobaan."
+    stop sound fadeout 0.10
 
     if form_tiket_dikerjakan_dulu or uji_booking_dulu or fokus_pengerjaan_ch4 == "form_booking" or fokus_utama_ch5 == "booking":
         designer "Total harga tiket sudah bisa dihitung di jalur yang kita kerjain."
@@ -208,6 +211,7 @@ label ch7_scene_02:
     show coder prtr_home at prtr_stage(0.50)
     with Dissolve(0.25)
 
+    play sound "<from 1.85 to 4.10>audio/SFX/ketuk_pintu_SFX.mp3" noloop volume 0.65
     "Dua hari kemudian, Jane datang ke kontrakan Luuk."
 
     show coder prtr_home at prtr_travel(0.50, 0.30)
@@ -702,7 +706,7 @@ label ch7_scene_04:
             $ risiko_demo = max(0, risiko_demo - 1)
             $ td_set_stress_level(max(0, stress_level - 2))
 
-        "Jane, bantu gue tes satu bagian kecil dulu." if stress_level >= 65:
+        "Jane, bantu gue tes satu bagian kecil dulu." if stress_level >= 40:
             coder "Jane, bantu gue tes satu bagian kecil dulu."
             designer "Oke. Satu bagian aja, habis itu berhenti."
             $ td_set_stress_level(max(0, stress_level - 5))

@@ -203,11 +203,15 @@ image dosen prtr_thinking = prtr_portrait("images/karakter ( prtr )/Dosen/Dosen_
 # =========================================================================================================================
 # Image Background Assets
 # =========================================================================================================================
-image bg_kelas = "images/bg/kelas.jpg"
+image bg_kelas = Transform(
+    "images/bg/kelas.jpg",
+    xysize=(1920, 1080),
+    fit="cover"
+)
 image kantin = Transform(
     "images/bg/kantin-kampus.jpg",
     xysize=(1920, 1080),
-    fit="Cover"
+    fit="cover"
 )
 
 # =========================================================================================================================

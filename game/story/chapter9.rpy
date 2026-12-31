@@ -7,6 +7,7 @@ label chapter_9:
     $ hud_visible = False
     $ days_left = 0
     scene black with fade
+    play music "audio/BGM/KevinMacLeod_Nerves.mp3" fadeout 1.0 fadein 1.0 loop volume 0.34 if_changed
     centered "{size=50}CHAPTER 09{/size}\n{size=42}THE PRESENTATION{/size}\n{size=34}DEADLINE DAY{/size}"
     jump ch9_scene_01
 
@@ -17,6 +18,7 @@ label ch9_scene_01:
     with Dissolve(0.25)
     "Pagi hari. Luuk terbangun beberapa jam sebelum jadwal presentasi online."
     "Untuk pertama kalinya sejak proyek Museum Arunika dimulai, angka pada kalender tidak lagi menyisakan hari."
+    play sound "<to 1.15>audio/SFX/chat_masuk_SFX.mp3" noloop volume 0.55
     "Ia membuka laptop di kamar kosnya. Notifikasi dari Jane muncul."
     "Jane (chat): Woy. Udah bangun?"
     "Luuk (chat): Udah."
@@ -109,6 +111,7 @@ label ch9_scene_02:
         designer "Yang belum konsisten jangan dianggap lolos."
         coder "Iya. Kita punya jalur dasar dan cadangan, tapi belum stabil semuanya."
         $ td_set_stress_level(min(100, stress_level + 4))
+    play sound "<to 1.15>audio/SFX/chat_masuk_SFX.mp3" noloop volume 0.55
     "Notifikasi pengingat meeting muncul."
     designer "Udah waktunya."
     coder "Iya."
@@ -218,6 +221,7 @@ label ch9_secret_review:
     jump ch9_scene_04
 
 label ch9_scene_04:
+    play sound "<from 2.23 to 2.88>audio/SFX/mouse_click_SFX.mp3" noloop volume 0.38
     "Jane memulai penjelasan dan Luuk membagikan layar laptopnya."
     show designer prtr_formal_presenting at prtr_camera(627, 758, 0.65)
     with Dissolve(0.12)
@@ -233,6 +237,7 @@ label ch9_scene_04:
     with Dissolve(0.12)
     dosen "Baik. Tolong tunjukkan fungsi pemesanannya."
     if hasil_ending == "bad" and alasan_bad == "progress":
+        play sound "<from 2.23 to 2.88>audio/SFX/mouse_click_SFX.mp3" noloop volume 0.38
         "Luuk membuka form dan mencoba melanjutkan ke ringkasan pesanan."
         "Bagian yang belum selesai tidak dapat menerima data secara konsisten. Beberapa fungsi masih memakai data contoh atau memerlukan langkah manual."
         show dosen prtr_formal_reading_notes at prtr_camera(1022, 758, 0.65)
@@ -306,11 +311,14 @@ label ch9_scene_04:
     jump ch9_scene_05
 
 label ch9_scene_05:
+    play music "audio/BGM/KevinMacLeod_CleanSoul.mp3" fadeout 1.0 fadein 1.0 loop volume 0.33
     scene expression "images/bg/td_kontrakan_pagi.webp" with dissolve
     show coder prtr_formal at prtr_stage(0.50)
     with Dissolve(0.25)
     "Layar meeting tertutup. Luuk masih duduk di depan laptopnya."
+    play sound "audio/SFX/panggilan_masuk_SFX.mp3" loop volume 0.53
     "Panggilan dari Jane masuk beberapa saat kemudian."
+    stop sound fadeout 0.10
     show coder prtr_formal at prtr_stage(0.30)
     show prtr_voice_panel
     show designer prtr_formal at prtr_camera(1360, 755, 0.50)

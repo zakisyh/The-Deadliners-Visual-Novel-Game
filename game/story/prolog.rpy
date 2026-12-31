@@ -1,7 +1,7 @@
 label prolog:
     # HUD baru ditampilkan saat tutorial gameplay di Chapter 1.
     $ hud_visible = False
-    play music "audio/BGM/insomniac.mp3" loop volume 0.5
+    play music "audio/BGM/insomniac.mp3" fadeout 1.0 fadein 1.0 loop volume 0.38
     scene bg_kelas
     with fade
 
@@ -54,6 +54,7 @@ label prolog:
     "Sayangnya, Luuk sering mengira masih ada banyak waktu. Jane sudah terlalu hafal kebiasaan itu."
 
     # [SFX: Ketukan meja.]
+    play sound "<from 1.85 to 3.45>audio/SFX/ketuk_meja_SFX.mp3" noloop volume 0.68
     hide coder
     hide designer
     show dosen prtr_formal_greeting at prtr_stage(0.50)

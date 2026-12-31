@@ -8,7 +8,7 @@ label chapter_1:
     $ days_left = 88
     centered "{size=50}CHAPTER 01{/size}\n{size=42}THE FIRST MEETING{/size}\n{size=34}88 DAYS LEFT{/size}"
 
-    play music "audio/BGM/insomniac.mp3" loop volume 0.5
+    play music "audio/BGM/insomniac.mp3" fadeout 1.0 fadein 1.0 loop volume 0.38
 
     jump ch1_scene_01
 

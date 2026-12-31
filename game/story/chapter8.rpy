@@ -12,6 +12,7 @@ label chapter_8:
     $ hud_visible = False
     $ days_left = 3
     scene black with fade
+    play music "audio/BGM/KevinMacLeod_Nerves.mp3" fadeout 1.0 fadein 1.0 loop volume 0.34 if_changed
     centered "{size=50}CHAPTER 08{/size}\n{size=42}THE LAST THREE DAYS{/size}\n{size=34}3 DAYS LEFT{/size}"
     jump ch8_scene_01
 
@@ -105,6 +106,7 @@ label ch8_scene_01:
             designer "Iya. Kita butuh hasil yang bisa diulang di laptop ini juga."
             coder "Oke."
 
+    play sound "<from 2.23 to 2.88>audio/SFX/mouse_click_SFX.mp3" noloop volume 0.38
     "Mereka membuka halaman admin untuk mencocokkan data yang seharusnya tampil."
 
     if fokus_integrasi_ch6 == "admin" or prioritas_integrasi_ch7 == "admin":
@@ -286,7 +288,9 @@ label ch8_scene_02:
     designer "Tuh, kan."
     coder "Belum tentu bener juga."
     designer "Ya dicoba dulu."
+    play sound "<from 1.05 to 4.30>audio/SFX/keyboard_typ_SFX.mp3" noloop volume 0.30
     "Luuk kembali mengetik. Masalah mereka belum selesai, tapi sekarang ia tahu apa yang harus diperiksa."
+    stop sound fadeout 0.10
     show designer prtr_happy at prtr_stage(0.70)
     with Dissolve(0.12)
     coder "Thanks, ya."
@@ -490,6 +494,7 @@ label ch8_scene_03:
     with Dissolve(0.12)
     "Jane mengirim pesan singkat untuk memastikan keadaannya."
     "Jane (grup): Adrian, sampai pagi ini belum ada bahan koleksi yang masuk. Ada file yang bisa kamu kirim sekarang?"
+    play sound "<to 1.15>audio/SFX/chat_masuk_SFX.mp3" noloop volume 0.55
     "Beberapa saat kemudian, muncul balasan."
     "Adrian (grup): Belum. Masih aku usahain."
     designer "..."
